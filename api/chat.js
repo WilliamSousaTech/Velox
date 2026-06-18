@@ -1,4 +1,4 @@
-/import { GoogleGenerativeAI } from '@google/generative-ai';
+//mport { GoogleGenerativeAI } from '@google/generative-ai';
 
 export default async function handler(req, res) {
 
