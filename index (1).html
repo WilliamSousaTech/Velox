@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VELOX — Honda Seminovos | Teresina-PI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Raleway:ital,wght@0,200;0,300;0,400;0,500;0,700;0,900;1,300&family=Space+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="header">
+    <div class="hdr-top">
+        <a href="#inicio" class="logo">
+            <span class="logo-m">V</span>
+            <div>
+                <span class="logo-name">ELOX</span>
+                <span class="logo-sub">HONDA SEMINOVOS</span>
+            </div>
+        </a>
+        <nav id="nav">
+            <div class="nav-wrap">
+                <a href="#estoque" class="nav-has-menu">Estoque <span class="nav-chevron">▾</span></a>
+                <div class="mega-menu">
+                    <div class="mega-img">
+                        <img src="images/moto-hero.webp" alt="Moto">
+                        <div class="mega-img-overlay"></div>
+                        <div class="mega-img-label"><span>Estoque VELOX</span>Seminovos disponíveis</div>
+                    </div>
+                    <div class="mega-links">
+                        <div class="mega-links-title">Escolha sua moto</div>
+                        <a class="mega-link" href="#estoque" onclick="interesseMoto('CG 160 Start 2024 por R$ 12.500')">CG 160 Start '24 <span class="mega-link-price">12.500 →</span></a>
+                        <a class="mega-link" href="#estoque" onclick="interesseMoto('CG 160 Fan 2023 por R$ 13.900')">CG 160 Fan '23 <span class="mega-link-price">13.900 →</span></a>
+                        <a class="mega-link" href="#estoque" onclick="interesseMoto('CG 160 Titan 2023 por R$ 16.500')">CG 160 Titan '23 <span class="mega-link-price">16.500 →</span></a>
+                        <a class="mega-link" href="#estoque" onclick="interesseMoto('XRE 190 2023 por R$ 18.900')">XRE 190 '23 <span class="mega-link-price">18.900 →</span></a>
+                        <a class="mega-link" href="#estoque" onclick="interesseMoto('PCX 160 2022 por R$ 17.900')">PCX 160 '22 <span class="mega-link-price">17.900 →</span></a>
+                        <a class="mega-link" href="#estoque" onclick="interesseMoto('CB 300F Twister 2023 por R$ 22.900')">CB 300F Twister '23 <span class="mega-link-price">22.900 →</span></a>
+                        <div class="mega-cta"><a href="#estoque">Ver todo o estoque</a></div>
+                    </div>
+                </div>
+            </div>
+            <a href="#financiamento">Financiamento</a>
+            <a href="#historia">Avaliar Moto</a>
+            <a href="https://wa.me/5586999998888" target="_blank" rel="noopener">WhatsApp</a>
+            <button class="btn-nav" onclick="abrirChat()">Simular Parcela</button>
+        </nav>
+    </div>
+</header>
+
+<!-- HERO -->
+<section id="inicio" class="hero">
+    <div class="hero-bg">
+        <img src="images/moto-hero.webp" class="hero-img" alt="Honda Seminovos VELOX">
+        <div class="hero-veil"></div>
+    </div>
+    <div class="hero-content">
+        <h1 class="hero-h1">
+            <span class="h1-thin">Sua próxima</span>
+            <span class="h1-red">Moto</span>
+            <span class="h1-line">começa aqui</span>
+        </h1>
+        <p class="hero-desc">Honda seminovas revisadas, financiamento rápido e entrada facilitada com sua moto usada.</p>
+        <div class="hero-ctas">
+            <button class="btn-primary" onclick="abrirChat()">Simular Parcela</button>
+            <a href="#estoque" class="btn-secondary">Ver Estoque</a>
+        </div>
+        <div class="trust-bar">
+            <div class="trust-item"><span>⭐</span><span>4.9 Google Reviews</span></div>
+            <div class="trust-sep"></div>
+            <div class="trust-item"><span>🏍️</span><span>+1500 motos entregues</span></div>
+            <div class="trust-sep"></div>
+            <div class="trust-item"><span>⚡</span><span>Aprovação rápida</span></div>
+            <div class="trust-sep"></div>
+            <div class="trust-item"><span>📍</span><span>Honda Oficial desde 2018</span></div>
+        </div>
+    </div>
+</section>
+
+<!-- ESTOQUE -->
+<section id="estoque" class="sec">
+    <div class="wrap">
+        <header class="sec-hd reveal">
+            <p class="sec-eye">/ Estoque</p>
+            <h2>Seminovos disponíveis</h2>
+            <p class="sec-sub">Todas com revisão técnica completa e documentação em dia</p>
+        </header>
+        <div class="motos-grid">
+
+            <article class="moto-card reveal">
+                <div class="card-top dark-cg">
+                    <span class="badge">Mais vendida</span>
+                    <img class="card-moto-img" src="images/cg160-start.webp" alt="CG 160 Start">
+                    <div class="card-img-overlay"></div>
+                </div>
+                <div class="card-body">
+                    <h3>CG 160 Start</h3>
+                    <div class="specs"><span>2024</span><span>8.000 km</span></div>
+                    <div class="price"><span class="price-curr">R$</span><span class="price-val">12.500</span></div>
+                    <p class="installment">36× de R$ 408/mês</p>
+                    <button class="btn-card" onclick="interesseMoto('CG 160 Start 2024 por R$ 12.500')">Tenho Interesse</button>
+                </div>
+            </article>
+
+            <article class="moto-card reveal">
+                <div class="card-top dark-fan">
+                    <img class="card-moto-img" src="images/cg160-fan.webp" alt="CG 160 Fan">
+                    <div class="card-img-overlay"></div>
+                </div>
+                <div class="card-body">
+                    <h3>CG 160 Fan</h3>
+                    <div class="specs"><span>2023</span><span>15.000 km</span></div>
+                    <div class="price"><span class="price-curr">R$</span><span class="price-val">13.900</span></div>
+                    <p class="installment">36× de R$ 454/mês</p>
+                    <button class="btn-card" onclick="interesseMoto('CG 160 Fan 2023 por R$ 13.900')">Tenho Interesse</button>
+                </div>
+            </article>
+
+            <article class="moto-card reveal">
+                <div class="card-top dark-titan">
+                    <span class="badge badge-dest">Destaque</span>
+                    <img class="card-moto-img" src="images/cg160-titan.webp" alt="CG 160 Titan">
+                    <div class="card-img-overlay"></div>
+                </div>
+                <div class="card-body">
+                    <h3>CG 160 Titan</h3>
+                    <div class="specs"><span>2023</span><span>19.000 km</span></div>
+                    <div class="price"><span class="price-curr">R$</span><span class="price-val">16.500</span></div>
+                    <p class="installment">36× de R$ 539/mês</p>
+                    <button class="btn-card" onclick="interesseMoto('CG 160 Titan 2023 por R$ 16.500')">Tenho Interesse</button>
+                </div>
+            </article>
+
+            <article class="moto-card reveal">
+                <div class="card-top dark-bros">
+                    <span class="badge badge-dest">Aventura</span>
+                    <img class="card-moto-img" src="images/xre190.webp" alt="XRE 190">
+                    <div class="card-img-overlay"></div>
+                </div>
+                <div class="card-body">
+                    <h3>XRE 190</h3>
+                    <div class="specs"><span>2023</span><span>14.000 km</span></div>
+                    <div class="price"><span class="price-curr">R$</span><span class="price-val">18.900</span></div>
+                    <p class="installment">36× de R$ 618/mês</p>
+                    <button class="btn-card" onclick="interesseMoto('XRE 190 2023 por R$ 18.900')">Tenho Interesse</button>
+                </div>
+            </article>
+
+            <article class="moto-card reveal">
+                <div class="card-top dark-pcx">
+                    <span class="badge badge-prem">Premium</span>
+                    <img class="card-moto-img" src="images/pcx160.webp" alt="PCX 160">
+                    <div class="card-img-overlay"></div>
+                </div>
+                <div class="card-body">
+                    <h3>PCX 160</h3>
+                    <div class="specs"><span>2022</span><span>20.000 km</span></div>
+                    <div class="price"><span class="price-curr">R$</span><span class="price-val">17.900</span></div>
+                    <p class="installment">36× de R$ 585/mês</p>
+                    <button class="btn-card" onclick="interesseMoto('PCX 160 2022 por R$ 17.900')">Tenho Interesse</button>
+                </div>
+            </article>
+
+            <article class="moto-card reveal">
+                <div class="card-top dark-twister">
+                    <span class="badge badge-top">Top de linha</span>
+                    <img class="card-moto-img" src="images/cb300f-twister.webp" alt="CB 300F Twister">
+                    <div class="card-img-overlay"></div>
+                </div>
+                <div class="card-body">
+                    <h3>CB 300F Twister</h3>
+                    <div class="specs"><span>2023</span><span>17.000 km</span></div>
+                    <div class="price"><span class="price-curr">R$</span><span class="price-val">22.900</span></div>
+                    <p class="installment">36× de R$ 748/mês</p>
+                    <button class="btn-card" onclick="interesseMoto('CB 300F Twister 2023 por R$ 22.900')">Tenho Interesse</button>
+                </div>
+            </article>
+
+        </div>
+        <p class="fine-print">*Estimativa com entrada de 20% e taxa de 1,64% a.m. Sujeito a análise de crédito.</p>
+    </div>
+</section>
+
+<!-- FINANCIAMENTO -->
+<section id="financiamento" class="sec sec-alt">
+    <div class="wrap">
+        <header class="sec-hd reveal">
+            <p class="sec-eye">/ Financiamento</p>
+            <h2>Como você quer pagar?</h2>
+            <p class="sec-sub">Escolha o caminho que cabe no seu bolso</p>
+        </header>
+        <div class="financ-grid">
+            <div class="financ-card reveal">
+                <div class="financ-ico">💳</div>
+                <h3>Financiamento</h3>
+                <p>Saia hoje com a moto. Parcelas fixas com taxa de 1,64% ao mês e aprovação rápida.</p>
+                <ul>
+                    <li>Entrega imediata</li>
+                    <li>12 a 48 parcelas</li>
+                    <li>Aprovação em 24h</li>
+                </ul>
+            </div>
+            <div class="financ-card reveal">
+                <div class="financ-ico">🔄</div>
+                <h3>Consórcio</h3>
+                <p>Sem juros! Pague mensalmente e aguarde sorteio ou use seu FGTS para dar um lance.</p>
+                <ul>
+                    <li>Zero juros</li>
+                    <li>Parcelas menores</li>
+                    <li>Ideal para planejar</li>
+                </ul>
+            </div>
+            <div class="financ-card reveal">
+                <div class="financ-ico">🔃</div>
+                <h3>Entrada com Usada</h3>
+                <p>Sua moto atual como parte do pagamento. Avaliação gratuita na hora, sem burocracia.</p>
+                <ul>
+                    <li>Avaliação gratuita</li>
+                    <li>Desconta no total</li>
+                    <li>Processo simples</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section id="historia" class="sec historia">
+    <div class="historia-bg"><div class="historia-veil"></div></div>
+    <div class="wrap historia-wrap">
+        <header class="sec-hd historia-hd reveal">
+            <p class="sec-eye">/ Avaliar Motos Reais</p>
+            <h2>De carona em carona<br>para a própria moto.</h2>
+            <p class="sec-sub">Cada cliente tem uma história. Aqui estão duas que nos orgulham.</p>
+        </header>
+        <div class="dep-grid dep-grid-new">
+
+            <div class="dep-founder-photo reveal">
+                <svg style="display:none">
+                  <rect width="440" height="300" fill="url(#bgGrad)"/>
+                  <ellipse cx="220" cy="290" rx="210" ry="28" fill="#111111"/>
+                  <rect x="0" y="268" width="440" height="32" fill="#0e0e0e"/>
+                  <rect x="90" y="278" width="50" height="4" rx="2" fill="#CC0000" opacity="0.4"/>
+                  <rect x="195" y="278" width="50" height="4" rx="2" fill="#CC0000" opacity="0.4"/>
+                  <rect x="300" y="278" width="50" height="4" rx="2" fill="#CC0000" opacity="0.4"/>
+                  <ellipse cx="220" cy="275" rx="180" ry="20" fill="url(#groundGlow)"/>
+                  <circle cx="295" cy="248" r="42" fill="#111" stroke="#222" stroke-width="3"/>
+                  <circle cx="295" cy="248" r="33" fill="none" stroke="#1a1a1a" stroke-width="8"/>
+                  <circle cx="295" cy="248" r="10" fill="#333"/>
+                  <line x1="295" y1="206" x2="295" y2="290" stroke="#2a2a2a" stroke-width="1.5"/>
+                  <line x1="253" y1="248" x2="337" y2="248" stroke="#2a2a2a" stroke-width="1.5"/>
+                  <line x1="265" y1="219" x2="325" y2="277" stroke="#2a2a2a" stroke-width="1.5"/>
+                  <line x1="265" y1="277" x2="325" y2="219" stroke="#2a2a2a" stroke-width="1.5"/>
+                  <circle cx="130" cy="248" r="40" fill="#111" stroke="#222" stroke-width="3"/>
+                  <circle cx="130" cy="248" r="32" fill="none" stroke="#1a1a1a" stroke-width="7"/>
+                  <circle cx="130" cy="248" r="9" fill="#333"/>
+                  <line x1="130" y1="208" x2="130" y2="288" stroke="#2a2a2a" stroke-width="1.5"/>
+                  <line x1="90" y1="248" x2="170" y2="248" stroke="#2a2a2a" stroke-width="1.5"/>
+                  <line x1="102" y1="220" x2="158" y2="276" stroke="#2a2a2a" stroke-width="1.5"/>
+                  <line x1="102" y1="276" x2="158" y2="220" stroke="#2a2a2a" stroke-width="1.5"/>
+                  <path d="M150 218 L280 218 L300 238 L280 245 L150 245 Z" fill="url(#motoBody)"/>
+                  <path d="M265 235 L300 235 L310 248 L295 248 L270 243 Z" fill="#222"/>
+                  <path d="M290 240 Q320 245 340 258 Q355 265 360 270" fill="none" stroke="#444" stroke-width="7" stroke-linecap="round"/>
+                  <path d="M290 240 Q320 245 340 258 Q355 265 360 270" fill="none" stroke="#333" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M168 168 Q185 148 230 145 Q265 143 285 158 L290 190 L160 195 Z" fill="url(#chromeTank)"/>
+                  <path d="M185 155 Q205 148 235 148 Q258 148 275 158 L278 165 Q260 155 235 153 Q208 153 188 162 Z" fill="rgba(255,100,100,0.25)"/>
+                  <text x="228" y="178" font-family="Arial Black, sans-serif" font-size="9" font-weight="900" fill="white" text-anchor="middle" opacity="0.9">HONDA</text>
+                  <path d="M180 195 Q225 188 285 192 L288 205 Q245 210 185 210 Z" fill="#1a1a1a"/>
+                  <path d="M180 195 Q225 188 285 192 L288 198 Q245 203 185 203 Z" fill="#2a2a2a"/>
+                  <line x1="148" y1="208" x2="130" y2="248" stroke="#333" stroke-width="7" stroke-linecap="round"/>
+                  <line x1="155" y1="208" x2="137" y2="248" stroke="#444" stroke-width="4" stroke-linecap="round"/>
+                  <ellipse cx="144" cy="190" rx="22" ry="16" fill="#0a0a0a" stroke="#333" stroke-width="2"/>
+                  <ellipse cx="144" cy="190" rx="16" ry="11" fill="url(#headlight)" filter="url(#glow)"/>
+                  <line x1="128" y1="188" x2="160" y2="188" stroke="rgba(255,150,50,0.3)" stroke-width="1"/>
+                  <line x1="128" y1="192" x2="160" y2="192" stroke="rgba(255,150,50,0.3)" stroke-width="1"/>
+                  <path d="M165 175 Q175 162 190 158 Q205 155 215 160" fill="none" stroke="#555" stroke-width="5" stroke-linecap="round"/>
+                  <circle cx="165" cy="175" r="5" fill="#444"/>
+                  <rect x="190" y="205" width="70" height="38" rx="5" fill="#1e1e1e" stroke="#2a2a2a" stroke-width="1.5"/>
+                  <rect x="196" y="210" width="58" height="12" rx="2" fill="#252525"/>
+                  <rect x="196" y="226" width="58" height="12" rx="2" fill="#252525"/>
+                  <rect x="210" y="207" width="4" height="6" rx="1" fill="#333"/>
+                  <rect x="218" y="207" width="4" height="6" rx="1" fill="#333"/>
+                  <rect x="226" y="207" width="4" height="6" rx="1" fill="#333"/>
+                  <rect x="234" y="207" width="4" height="6" rx="1" fill="#333"/>
+                  <rect x="278" y="238" width="18" height="4" rx="2" fill="#444"/>
+                  <rect x="155" y="238" width="18" height="4" rx="2" fill="#444"/>
+                  <path d="M235 195 Q240 170 250 160 Q260 150 270 155 L275 175 Q268 168 260 172 L258 195 Z" fill="#1a1a3a"/>
+                  <path d="M252 172 Q240 168 225 168 Q215 165 210 168 L208 175 Q215 172 226 175 Q240 178 250 178 Z" fill="#1a1a3a"/>
+                  <rect x="240" y="188" width="30" height="22" rx="5" fill="#1a1a3a"/>
+                  <path d="M240 208 L232 242 L242 244 L248 215 Z" fill="#2a2a4a"/>
+                  <path d="M268 208 L272 240 L282 238 L278 213 Z" fill="#2a2a4a"/>
+                  <ellipse cx="237" cy="245" rx="9" ry="5" fill="#111"/>
+                  <ellipse cx="277" cy="240" rx="9" ry="5" fill="#111"/>
+                  <ellipse cx="258" cy="148" rx="21" ry="22" fill="#CC0000"/>
+                  <path d="M238 145 Q258 138 278 145 L278 155 Q258 150 238 155 Z" fill="#0a1a2a"/>
+                  <path d="M242 144 Q258 139 274 144 L274 148 Q258 143 242 148 Z" fill="rgba(100,180,255,0.15)"/>
+                  <path d="M240 158 Q258 162 276 158 L274 165 Q258 170 242 165 Z" fill="#aa0000"/>
+                  <rect x="250" y="133" width="16" height="3" rx="1.5" fill="#aa0000"/>
+                  <text x="258" y="144" font-family="Arial, sans-serif" font-size="6.5" font-weight="bold" fill="white" text-anchor="middle">VELOX</text>
+                  <path d="M210 195 Q205 170 200 162 Q195 150 185 153 L180 173 Q185 165 192 170 L197 195 Z" fill="#2a1a00"/>
+                  <rect x="197" y="188" width="26" height="22" rx="5" fill="#2a1a00"/>
+                  <path d="M197 200 Q188 190 182 185 L178 191 Q184 196 193 206 Z" fill="#2a1a00"/>
+                  <path d="M200 208 L192 242 L202 244 L206 214 Z" fill="#3a2a10"/>
+                  <path d="M222 208 L226 240 L216 242 L212 213 Z" fill="#3a2a10"/>
+                  <ellipse cx="197" cy="245" rx="9" ry="5" fill="#111"/>
+                  <ellipse cx="221" cy="243" rx="9" ry="5" fill="#111"/>
+                  <ellipse cx="197" cy="148" rx="20" ry="21" fill="#1a1a1a"/>
+                  <path d="M177 148 Q197 144 217 148 L217 152 Q197 148 177 152 Z" fill="#CC0000"/>
+                  <path d="M178 145 Q197 138 216 145 L216 154 Q197 149 178 154 Z" fill="#0d1520"/>
+                  <path d="M180 145 Q197 139 214 145 L214 148 Q197 143 180 148 Z" fill="rgba(100,180,255,0.12)"/>
+                  <path d="M179 157 Q197 161 215 157 L213 164 Q197 168 181 164 Z" fill="#111"/>
+                  <rect x="212" y="158" width="14" height="8" rx="3" fill="#2a2a2a" stroke="#444" stroke-width="1"/>
+                  <line x1="219" y1="158" x2="219" y2="163" stroke="#555" stroke-width="2"/>
+                </svg>
+                <img src="images/founders.webp" alt="William e João Cláudio — Fundadores da VELOX Seminovos" class="dep-photo-img">
+                <div class="dep-photo-caption">
+                    <span class="dep-photo-names">William &amp; João Cláudio</span>
+                    <span class="dep-photo-sub">Fundadores · VELOX Seminovos · Teresina-PI</span>
+                </div>
+            </div>
+
+            <div class="dep-cols">
+                <blockquote class="dep reveal">
+                    <div class="dep-top">
+                        <div class="avatar" style="background:linear-gradient(135deg,#CC0000,#660000)">R</div>
+                        <div>
+                            <strong>Rafael Oliveira</strong>
+                            <span>Mototaxista · Teresina-PI</span>
+                        </div>
+                    </div>
+                    <p class="dep-quote">Trabalhei dois anos de carona até juntar R$ 2.500. Cheguei na VELOX sem esperança de conseguir financiar. O VELO simulou pra mim, mostrou que minha renda de R$ 2.000 dava pra parcelar em 36x. Em três horas saí com a chave na mão. Hoje sou mototaxista e triplicou minha renda.</p>
+                    <div class="dep-moto">🏍️ CG 160 Start 2024 · 36× R$ 408</div>
+                </blockquote>
+                <blockquote class="dep reveal">
+                    <div class="dep-top">
+                        <div class="avatar" style="background:linear-gradient(135deg,#8B0000,#3a0000)">A</div>
+                        <div>
+                            <strong>Ana Paula Sousa</strong>
+                            <span>Entregadora autônoma · Teresina-PI</span>
+                        </div>
+                    </div>
+                    <p class="dep-quote">Sou mãe solo e precisava de renda extra urgente. Dei minha moto antiga como entrada, financiei o restante em 48x. A equipe da VELOX foi incrível — sem julgamento, sem burocracia. A moto me deu liberdade e independência de verdade.</p>
+                    <div class="dep-moto">🏍️ XRE 190 2023 · Entrada com moto usada</div>
+                </blockquote>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre" class="sec">
+    <div class="wrap sobre-wrap">
+        <div class="sobre-text reveal">
+            <p class="sec-eye">/ Sobre a VELOX</p>
+            <h2 class="sobre-h2">Nascemos para democratizar o acesso à mobilidade.</h2>
+            <p>Em 2018, dois irmãos de Teresina cansados de ver clientes desistindo por burocracia fundaram a VELOX com uma missão clara: tornar o processo de comprar uma Honda simples, justo e humano.</p>
+            <p>Hoje somos referência em seminovos no Piauí. Cada moto passa por revisão completa antes de entrar no estoque. Nosso vendedor virtual <strong>VELO</strong> está disponível 24 horas para simular financiamentos e tirar dúvidas.</p>
+        </div>
+        <div class="sobre-nums reveal">
+            <div class="num-cell"><div class="bignum">1.200<sup>+</sup></div><div class="numlbl">Clientes atendidos</div></div>
+            <div class="num-cell"><div class="bignum">98%</div><div class="numlbl">Satisfação garantida</div></div>
+            <div class="num-cell"><div class="bignum">6</div><div class="numlbl">Anos no mercado</div></div>
+            <div class="num-cell"><div class="bignum">24h</div><div class="numlbl">Vendedor virtual ativo</div></div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato" class="sec sec-alt">
+    <div class="wrap">
+        <header class="sec-hd reveal">
+            <p class="sec-eye">/ Contato</p>
+            <h2>Vamos conversar.</h2>
+            <p class="sec-sub">Segunda a sábado, 8h às 18h. Venha nos visitar!</p>
+        </header>
+        <div class="contato-wrap">
+            <div class="contato-info reveal">
+                <div class="info-row"><span>📍</span><span>Av. Frei Serafim, 1234 — Centro, Teresina-PI</span></div>
+                <div class="info-row"><span>📞</span><span>(86) 9 9999-8888</span></div>
+                <div class="info-row"><span>📧</span><span>contato@veloxteresina.com.br</span></div>
+                <a href="https://wa.me/5586999998888" target="_blank" rel="noopener" class="btn-wpp">💬 Chamar no WhatsApp</a>
+            </div>
+            <div class="contato-map reveal">
+                <div class="map-ph">
+                    <span style="font-size:44px">📍</span>
+                    <p>Av. Frei Serafim, 1234<br>Centro · Teresina-PI</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="wrap footer-inner">
+        <a href="#inicio" class="logo">
+            <span class="logo-m">V</span>
+            <div>
+                <span class="logo-name">ELOX</span>
+                <span class="logo-sub">HONDA SEMINOVOS</span>
+            </div>
+        </a>
+        <p class="footer-copy">© 2026 VELOX Seminovos — Teresina, Piauí. Todos os direitos reservados.</p>
+        <p class="footer-obs">Preços sujeitos a alteração. Sujeito à análise de crédito das financeiras parceiras.</p>
+    </div>
+</footer>
+
+<!-- CHATBOT -->
+<button id="chat-toggle" class="chat-fab" onclick="abrirChat()" aria-label="Abrir chat VELO">
+    <span>🏍️</span>
+    <span>VELO IA</span>
+</button>
+
+<div id="area-do-chat" class="chat-widget hidden" role="region" aria-label="Chat com VELO">
+    <div class="chat-hd">
+        <div class="chat-hd-left">
+            <span class="live-dot"></span>
+            <div>
+                <strong>VELO</strong>
+                <span class="chat-sub-lbl">Vendedor Virtual · IA 24h</span>
+            </div>
+        </div>
+        <button id="fechar">✕</button>
+    </div>
+    <div id="historico-mensagens" class="chat-box">
+        <div class="bot">Olá! Sou o <strong>VELO</strong>, vendedor virtual da VELOX. 👋<br><br>Posso calcular sua parcela, analisar sua renda e te ajudar a sair com a moto hoje.</div>
+        <div id="quick-btns" class="quick-btns">
+            <button onclick="qSend('Qual moto cabe na minha renda?')">💰 Simular por renda</button>
+            <button onclick="qSend('Quero dar minha moto como entrada')">🔃 Entrada com usada</button>
+            <button onclick="qSend('Quero ver o estoque completo')">🏍️ Ver estoque</button>
+        </div>
+    </div>
+    <div class="chat-input-row">
+        <input type="text" id="input-texto" placeholder="Ex: renda R$ 2.000, qual moto cabe?" aria-label="Digite sua mensagem">
+        <button id="enviar" onclick="enviarMensagem()" aria-label="Enviar mensagem">➤</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
