@@ -1,7 +1,4 @@
-// api/chat.js — Vercel Serverless Function
-// A chave GEMINI_API_KEY fica aqui no servidor, nunca exposta ao navegador.
-
-import { GoogleGenerativeAI } from '@google/generative-ai';
+/import { GoogleGenerativeAI } from '@google/generative-ai';
 
 export default async function handler(req, res) {
 
@@ -18,14 +15,14 @@ export default async function handler(req, res) {
 
     try {
         const genAI  = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-        const model  = genAI.getGenerativeModel({
+        
+        // Estrutura corrigida e unificada
+        const model = genAI.getGenerativeModel({ 
             model: 'gemini-1.5-flash',
-            systemInstruction: sistema   // contexto do VELO (estoque, loja, etc.)
+            systemInstruction: sistema
         });
 
         // Converte o histórico do frontend para o formato do Gemini
-        // { role: 'user'|'assistant', content: '...' }
-        //   → { role: 'user'|'model', parts: [{ text: '...' }] }
         const historicoGemini = historico.slice(0, -1).map(function (msg) {
             return {
                 role:  msg.role === 'assistant' ? 'model' : 'user',
