@@ -1,93 +1,124 @@
-import { GoogleGenAI } from '@google/genai';
+/**
+ * VELOX Seminovos — api/chat.js
+ * Backend serverless Vercel → Gemini API
+ *
+ * Variável de ambiente necessária no Vercel:
+ *   GEMINI_API_KEY = AIza...sua-chave-aqui
+ */
 
-const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+// Rate limiting simples em memória (reseta a cada cold start)
+const rateMap = new Map();
+const RATE_LIMIT = 20;       // máx requisições por IP
+const RATE_WINDOW = 60_000;  // janela de 60 segundos
 
-const MODEL = 'gemini-2.5-flash';   // rápido e barato, ideal para chat de vendas
-const MAX_HISTORICO = 20;           // últimas N mensagens consideradas no contexto
-const MAX_CHARS_MSG = 1000;         // limite de tamanho por mensagem
+function checkRateLimit(ip) {
+    const now = Date.now();
+    const entry = rateMap.get(ip) || { count: 0, start: now };
 
+    if (now - entry.start > RATE_WINDOW) {
+        rateMap.set(ip, { count: 1, start: now });
+        return true;
+    }
 
-const janelas = new Map();
-const JANELA_MS = 60_000;
-const LIMITE_POR_JANELA = 15;
+    if (entry.count >= RATE_LIMIT) return false;
 
-function podeProcessar(ip) {
-    const agora = Date.now();
-    const lista = (janelas.get(ip) || []).filter((t) => agora - t < JANELA_MS);
-    lista.push(agora);
-    janelas.set(ip, lista);
-    return lista.length <= LIMITE_POR_JANELA;
+    entry.count++;
+    rateMap.set(ip, entry);
+    return true;
 }
 
 export default async function handler(req, res) {
+    // Apenas POST
     if (req.method !== 'POST') {
-        res.setHeader('Allow', 'POST');
         return res.status(405).json({ error: 'Método não permitido.' });
     }
 
-    if (!process.env.GEMINI_API_KEY) {
-        console.error('GEMINI_API_KEY não configurada nas variáveis de ambiente da Vercel.');
-        return res.status(500).json({ error: 'Chat indisponível no momento. Fale pelo WhatsApp.' });
+    // Rate limiting por IP
+    const ip = req.headers['x-forwarded-for']?.split(',')[0] || req.socket?.remoteAddress || 'unknown';
+    if (!checkRateLimit(ip)) {
+        return res.status(429).json({ error: 'Muitas requisições. Aguarde um momento.' });
     }
 
-    const ip = (req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'desconhecido';
-    if (!podeProcessar(ip)) {
-        return res.status(429).json({ error: 'Muitas mensagens em pouco tempo. Aguarde um instante e tente de novo.' });
+    // Chave da API
+    const apiKey = process.env.GEMINI_API_KEY;
+    if (!apiKey) {
+        return res.status(500).json({ error: 'Configuração incompleta no servidor.' });
     }
 
-    const { mensagem, historico, sistema } = req.body || {};
+    // Extrai corpo da requisição
+    const { mensagem, historico = [], sistema = '' } = req.body || {};
 
-    if (!mensagem || typeof mensagem !== 'string' || !mensagem.trim()) {
-        return res.status(400).json({ error: 'Mensagem vazia.' });
+    // Sanitização básica
+    if (!mensagem || typeof mensagem !== 'string') {
+        return res.status(400).json({ error: 'Mensagem inválida.' });
     }
+    if (mensagem.length > 1000) {
+        return res.status(400).json({ error: 'Mensagem muito longa.' });
+    }
+
+    // Monta o histórico no formato Gemini (contents)
+    // Gemini usa roles "user" e "model" (não "assistant")
+    const contents = historico.map(msg => ({
+        role: msg.role === 'assistant' ? 'model' : 'user',
+        parts: [{ text: msg.content }]
+    }));
+
+    // Garante que a última mensagem do histórico seja do usuário
+    if (contents.length === 0 || contents[contents.length - 1].role !== 'user') {
+        contents.push({ role: 'user', parts: [{ text: mensagem }] });
+    }
+
+    // Payload para Gemini
+    const payload = {
+        system_instruction: {
+            parts: [{ text: sistema }]
+        },
+        contents,
+        generationConfig: {
+            maxOutputTokens: 300,
+            temperature: 0.7,
+        }
+    };
+
+    // Chamada à API Gemini com timeout de 10s
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 10_000);
 
     try {
-        // Converte o histórico do front-end ({role:'user'|'assistant', content})
-        // para o formato que o Gemini espera ({role:'user'|'model', parts:[{text}]})
-        const contents = (Array.isArray(historico) ? historico : [])
-            .filter((m) => m && typeof m.content === 'string' && m.content.trim())
-            .slice(-MAX_HISTORICO)
-            .map((m) => ({
-                role: m.role === 'assistant' ? 'model' : 'user',
-                parts: [{ text: m.content.slice(0, MAX_CHARS_MSG) }]
-            }));
-
-        // Garantia: se por algum motivo o histórico vier vazio, usa a mensagem atual
-        if (contents.length === 0) {
-            contents.push({ role: 'user', parts: [{ text: mensagem.slice(0, MAX_CHARS_MSG) }] });
-        }
-
-        const resposta = await ai.models.generateContent({
-            model: MODEL,
-            contents,
-            config: {
-                systemInstruction:
-                    typeof sistema === 'string' && sistema.trim()
-                        ? sistema
-                        : 'Você é um assistente de vendas simpático e direto.',
-                temperature: 0.7,
-                maxOutputTokens: 400
+        const geminiRes = await fetch(
+            `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`,
+            {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload),
+                signal: controller.signal
             }
-        });
+        );
 
-        const texto = (resposta.text || '').trim();
+        clearTimeout(timeout);
 
-        if (!texto) {
-            return res.status(200).json({
-                reply: 'Não consegui pensar em uma resposta agora. Pode reformular sua pergunta?'
-            });
+        if (!geminiRes.ok) {
+            const err = await geminiRes.json().catch(() => ({}));
+            console.error('Gemini error:', err);
+            return res.status(502).json({ error: 'Erro ao consultar a IA. Tente novamente.' });
         }
 
-        return res.status(200).json({ reply: texto });
+        const data = await geminiRes.json();
 
-    } catch (erro) {
-        console.error('Erro ao chamar a API do Gemini:', erro);
+        // Extrai o texto da resposta
+        const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim()
+            || 'Não consegui processar sua mensagem. Tente novamente!';
 
-        const msg = String(erro?.message || erro);
-        if (msg.includes('429') || msg.includes('RESOURCE_EXHAUSTED') || msg.toLowerCase().includes('quota')) {
-            return res.status(429).json({ error: 'Estamos com muita demanda agora. Tente novamente em alguns segundos.' });
+        return res.status(200).json({ reply });
+
+    } catch (err) {
+        clearTimeout(timeout);
+
+        if (err.name === 'AbortError') {
+            return res.status(504).json({ error: 'Tempo limite excedido. Tente novamente.' });
         }
 
-        return res.status(500).json({ error: 'Erro ao processar sua mensagem. Tente novamente ou fale pelo WhatsApp.' });
+        console.error('handler error:', err);
+        return res.status(500).json({ error: 'Erro interno no servidor.' });
     }
 }

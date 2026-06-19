@@ -1,187 +1,733 @@
-// ── BANCO DE DADOS ──────────────────────────────────────────
+/**
+ * VELOX Seminovos — script.js (versão VIX 2.0)
+ * ════════════════════════════════════════════════════
+ * Nova arquitetura:
+ *  1. Dados & config
+ *  2. Header scroll
+ *  3. Reveal ao rolar
+ *  4. Parallax Hero
+ *  5. Menu Mobile
+ *  6. Chatbot Vix — fases: chat → relatório → agendamento → feito
+ *  7. Painel Admin (leads)
+ *  8. Modal: Avaliar Moto
+ *  9. Funções auxiliares / expostas
+ * ════════════════════════════════════════════════════
+ */
+
+// ══ 1. DADOS ════════════════════════════════════════
 const estoque = [
-    { nome: 'CG 160 Start 2024',     km: '8.000 km',  preco: 'R$ 12.500', parcela: '36× R$ 408' },
-    { nome: 'CG 160 Fan 2023',       km: '15.000 km', preco: 'R$ 13.900', parcela: '36× R$ 454' },
-    { nome: 'CG 160 Titan 2023',     km: '19.000 km', preco: 'R$ 16.500', parcela: '36× R$ 539' },
-    { nome: 'XRE 190 2023',          km: '14.000 km', preco: 'R$ 18.900', parcela: '36× R$ 618' },
-    { nome: 'PCX 160 2022',          km: '20.000 km', preco: 'R$ 17.900', parcela: '36× R$ 585' },
-    { nome: 'CB 300F Twister 2023',  km: '17.000 km', preco: 'R$ 22.900', parcela: '36× R$ 748' }
+    { nome:'CG 160 Start 2024',    km:'8.000 km',  preco:'R$ 12.500', precoNum:12500, parcela:'36× R$ 408' },
+    { nome:'CG 160 Fan 2023',      km:'15.000 km', preco:'R$ 13.900', precoNum:13900, parcela:'36× R$ 454' },
+    { nome:'CG 160 Titan 2023',    km:'19.000 km', preco:'R$ 16.500', precoNum:16500, parcela:'36× R$ 539' },
+    { nome:'XRE 190 2023',         km:'14.000 km', preco:'R$ 18.900', precoNum:18900, parcela:'36× R$ 618' },
+    { nome:'PCX 160 2022',         km:'20.000 km', preco:'R$ 17.900', precoNum:17900, parcela:'36× R$ 585' },
+    { nome:'CB 300F Twister 2023', km:'17.000 km', preco:'R$ 22.900', precoNum:22900, parcela:'36× R$ 748' }
 ];
 
 const loja = {
     nome:     'VELOX Seminovos',
     endereco: 'Av. Frei Serafim, 1234 — Centro, Teresina-PI',
     whatsapp: '(86) 9 9999-8888',
+    wppLink:  'https://wa.me/5586999998888',
     horario:  'Segunda a sábado, 8h às 18h'
 };
 
-// ── HEADER: EFEITO AO ROLAR ──────────────────────────────────
+const HORARIOS = ['09:00','10:00','11:00','14:00','15:00','16:00','17:00'];
+
+// ══ 2. HEADER SCROLL ════════════════════════════════
 const header = document.getElementById('header');
-
-window.addEventListener('scroll', function () {
+window.addEventListener('scroll', () => {
     header.classList.toggle('scrolled', window.scrollY > 80);
-});
+}, { passive: true });
 
-// ── REVEAL AO ROLAR (IntersectionObserver) ────────────────────
-const observer = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry, i) {
+// ══ 3. REVEAL AO ROLAR ══════════════════════════════
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
         if (entry.isIntersecting) {
-            setTimeout(function () {
-                entry.target.classList.add('visible');
-            }, i * 90);
+            setTimeout(() => entry.target.classList.add('visible'), i * 90);
             observer.unobserve(entry.target);
         }
     });
-}, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+}, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-document.querySelectorAll('.reveal').forEach(function (el) {
-    observer.observe(el);
-});
-
-// ── PARALLAX HERO ─────────────────────────────────────────────
+// ══ 4. PARALLAX HERO ════════════════════════════════
 const heroImg = document.querySelector('.hero-img');
 const heroSec = document.querySelector('.hero');
-
-if (heroImg && heroSec) {
-    window.addEventListener('scroll', function () {
+if (heroImg && heroSec && window.matchMedia('(min-width:961px)').matches) {
+    window.addEventListener('scroll', () => {
         const rect = heroSec.getBoundingClientRect();
         if (rect.bottom > 0 && rect.top < window.innerHeight) {
-            heroImg.style.transform = 'translateY(' + (window.scrollY * 0.25) + 'px) scale(1.04)';
+            heroImg.style.transform = `translateY(${window.scrollY * 0.22}px) scale(1.04)`;
+        }
+    }, { passive: true });
+}
+
+// ══ 5. MENU MOBILE ══════════════════════════════════
+const hamburger  = document.getElementById('hamburger');
+const nav        = document.getElementById('nav');
+const navOverlay = document.getElementById('nav-overlay');
+const navClose   = document.getElementById('nav-close');
+
+function abrirNav() {
+    nav.classList.add('nav-open');
+    navOverlay.classList.add('active');
+    hamburger.classList.add('is-open');
+    hamburger.setAttribute('aria-expanded', 'true');
+    navOverlay.removeAttribute('aria-hidden');
+    document.body.style.overflow = 'hidden';
+}
+function fecharNav() {
+    nav.classList.remove('nav-open');
+    navOverlay.classList.remove('active');
+    hamburger.classList.remove('is-open');
+    hamburger.setAttribute('aria-expanded', 'false');
+    navOverlay.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+}
+hamburger.addEventListener('click', () => {
+    nav.classList.contains('nav-open') ? fecharNav() : abrirNav();
+});
+navOverlay.addEventListener('click', fecharNav);
+navClose.addEventListener('click', fecharNav);
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { fecharNav(); fecharChat(); fecharAvaliarMoto(); }
+});
+const navHasMenu = document.querySelector('.nav-has-menu');
+const navWrap    = document.querySelector('.nav-wrap');
+if (navHasMenu && navWrap) {
+    navHasMenu.addEventListener('click', (e) => {
+        if (window.innerWidth <= 960) {
+            e.preventDefault();
+            navWrap.classList.toggle('mega-open');
+            navHasMenu.setAttribute('aria-expanded', navWrap.classList.contains('mega-open').toString());
         }
     });
 }
 
-// ── CHATBOT — ELEMENTOS ───────────────────────────────────────
-const botaoChat      = document.getElementById('chat-toggle');
-const areaDoChat     = document.getElementById('area-do-chat');   // widget inteiro
-const historicoMsg   = document.getElementById('historico-mensagens'); // bolhas de mensagem
-const fecharBtn      = document.getElementById('fechar');
-const inputTexto     = document.getElementById('input-texto');
-const enviarBtn      = document.getElementById('enviar');
+// ══ 6. CHATBOT VIX ══════════════════════════════════
 
-// ── ABRIR / FECHAR CHAT ───────────────────────────────────────
-botaoChat.addEventListener('click', function () {
-    areaDoChat.classList.toggle('hidden');
-    if (!areaDoChat.classList.contains('hidden')) inputTexto.focus();
+// ── Estado global do chat ────────────────────────────
+let chatPhase = 'chat'; // 'chat' | 'report' | 'schedule' | 'done'
+let chatHistorico = [];
+let motoSelecionada = null;
+let leadDataCapturado = null;
+let scoreCalculado = null;
+let horarioSelecionado = null;
+
+// ── Elementos DOM ────────────────────────────────────
+const botaoChat    = document.getElementById('chat-toggle');
+const areaDoChat   = document.getElementById('area-do-chat');
+const fecharBtn    = document.getElementById('fechar');
+const inputTexto   = document.getElementById('input-texto');
+const enviarBtn    = document.getElementById('enviar');
+const historicoMsg = document.getElementById('historico-mensagens');
+
+botaoChat.addEventListener('click', () => {
+    areaDoChat.classList.contains('hidden') ? abrirChat() : fecharChat();
 });
+fecharBtn.addEventListener('click', fecharChat);
 
-fecharBtn.addEventListener('click', function () {
-    areaDoChat.classList.add('hidden');
-});
-
-// ── FUNÇÕES AUXILIARES ────────────────────────────────────────
-function abrirChat() {
+function abrirChat(moto) {
+    if (moto) {
+        motoSelecionada = moto;
+        iniciarFluxoVix();
+    }
     areaDoChat.classList.remove('hidden');
-    inputTexto.focus();
+    botaoChat.setAttribute('aria-expanded', 'true');
+    setTimeout(() => {
+        const inp = areaDoChat.querySelector('input[type=text]:not([readonly])');
+        if (inp) inp.focus();
+    }, 120);
 }
 
-function limparQuickBtns() {
-    const qb = document.getElementById('quick-btns');
-    if (qb) qb.remove();
+function fecharChat() {
+    areaDoChat.classList.add('hidden');
+    botaoChat.setAttribute('aria-expanded', 'false');
+    botaoChat.focus();
 }
 
-function qSend(texto) {
-    abrirChat();
-    limparQuickBtns();
-    inputTexto.value = texto;
-    enviarMensagem();
+// ── System prompt Vix ───────────────────────────────
+function buildSystemPromptVix(moto) {
+    const nomeMoto = moto ? moto.nome : 'moto de interesse';
+    const precoMoto = moto ? moto.preco : '';
+    return `Você é Vix, consultora de vendas da VELOX Seminovos, concessionária Honda em Teresina-PI.
+
+MOTO DE INTERESSE DO CLIENTE: ${nomeMoto}${precoMoto ? ' — ' + precoMoto : ''}
+
+MISSÃO: Coletar dados para pré-qualificação de financiamento de forma natural e consultiva, como uma vendedora experiente.
+
+DADOS QUE VOCÊ PRECISA COLETAR (em ordem natural, UM por vez):
+1. Nome completo
+2. WhatsApp com DDD
+3. Renda mensal aproximada (em reais)
+4. Valor disponível para entrada (aceite R$0 se não tiver)
+5. Possui moto para troca? (se SIM: modelo, ano e quilometragem aproximada)
+6. Quando pretende comprar: "imediatamente", "próximos 30 dias" ou "ainda pesquisando"
+
+REGRAS:
+- Faça UMA pergunta por vez, de forma conversacional
+- Não mencione "coleta de dados" ou "formulário"
+- Use linguagem brasileira informal mas profissional
+- Máximo 4 linhas por resposta
+
+QUANDO TIVER TODOS OS 6 ITENS COLETADOS:
+Diga exatamente: "Perfeito! Com essas informações consigo gerar seu relatório de pré-análise agora. Um momento... ✅"
+
+E inclua OBRIGATORIAMENTE ao final da mensagem este bloco JSON:
+<VELOX_DATA>{"nome":"NOME_REAL","whatsapp":"NUMERO_REAL","moto":"${nomeMoto}","precoNum":${moto ? moto.precoNum : 0},"renda":VALOR_NUMERICO,"entrada":VALOR_NUMERICO,"troca":{"tem":BOOLEAN,"modelo":"MODELO_OU_VAZIO","ano":"ANO_OU_VAZIO","km":"KM_OU_VAZIO"},"urgencia":"imediato|30dias|pesquisando"}</VELOX_DATA>
+
+IMPORTANTE: Substitua os placeholders pelos valores REAIS coletados. Nunca gere o bloco sem ter todos os 6 dados.`;
 }
 
-function interesseMoto(moto) {
-    abrirChat();
-    limparQuickBtns();
-    inputTexto.value = 'Tenho interesse: ' + moto + '. Como funciona o financiamento?';
-    enviarMensagem();
+// ── Iniciar fluxo Vix ────────────────────────────────
+function iniciarFluxoVix() {
+    chatPhase = 'chat';
+    chatHistorico = [];
+    leadDataCapturado = null;
+    scoreCalculado = null;
+    horarioSelecionado = null;
+
+    // Limpa o chat e mostra fase de conversa
+    renderizarFaseChatAtiva();
+
+    const nomeMoto = motoSelecionada ? motoSelecionada.nome : '';
+    const msgInicial = nomeMoto
+        ? `Olá! 😊 Sou a <strong>Vix</strong>, consultora da VELOX Seminovos.\n\nVi que você se interessou pela <strong>${nomeMoto}</strong> — ótima escolha!\n\nPara verificar as melhores condições de financiamento pra você, preciso de algumas informações rápidas. Pode começar me dizendo seu <strong>nome completo</strong>?`
+        : `Olá! 😊 Sou a <strong>Vix</strong>, consultora da VELOX Seminovos.\n\nQue bom te ver por aqui! Para te ajudar a encontrar a melhor condição de financiamento, preciso de algumas informações. Pode me dizer seu <strong>nome completo</strong>?`;
+
+    adicionarMensagem('bot', msgInicial);
 }
 
-// ── ENVIAR MENSAGEM ───────────────────────────────────────────
-let historico = [];
+function interesseMoto(nomeMoto) {
+    const moto = estoque.find(m => m.nome === nomeMoto) || { nome: nomeMoto, preco: '', precoNum: 0, parcela: '' };
+    motoSelecionada = moto;
+    abrirChat(moto);
+}
 
-// Disparado pelo botão, pelo Enter e pelos atalhos (qSend / interesseMoto)
+// ── Renderização de fases ────────────────────────────
+function renderizarFaseChatAtiva() {
+    // Substitui o conteúdo interno do chat-widget
+    const widget = areaDoChat;
+
+    // Header do chat (sempre visível)
+    const hd = widget.querySelector('.chat-hd');
+    const motoLabel = motoSelecionada ? `<span class="chat-moto-tag">${motoSelecionada.nome}</span>` : '';
+    hd.innerHTML = `
+        <div class="chat-hd-left">
+            <span class="live-dot" aria-hidden="true"></span>
+            <div>
+                <strong>VIX — Consultora VELOX</strong>
+                <span class="chat-sub-lbl">IA de Pré-qualificação · 24h</span>
+            </div>
+        </div>
+        ${motoLabel}
+        <button id="fechar" aria-label="Fechar chat">✕</button>`;
+    widget.querySelector('#fechar').addEventListener('click', fecharChat);
+
+    // Mostra ou esconde input row
+    const inputRow = widget.querySelector('.chat-input-row');
+    const chatBox  = widget.querySelector('.chat-box');
+
+    if (chatPhase === 'chat') {
+        inputRow.style.display = 'flex';
+        chatBox.innerHTML = '';
+        chatBox.style.height = '280px';
+    } else {
+        inputRow.style.display = 'none';
+        chatBox.innerHTML = '';
+    }
+}
+
+// ── Fase: Chat (conversa com Vix) ───────────────────
+inputTexto.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); enviarMensagem(); }
+});
+enviarBtn.addEventListener('click', enviarMensagem);
+
+function adicionarMensagem(tipo, html, animate = true) {
+    const chatBox = document.getElementById('historico-mensagens');
+    const div = document.createElement('div');
+    div.className = tipo === 'bot' ? 'bot' : 'usuario';
+    if (animate) div.style.animation = 'msgFadeIn .3s ease both';
+    div.innerHTML = html.replace(/\n/g, '<br>');
+    chatBox.appendChild(div);
+    chatBox.scrollTop = chatBox.scrollHeight;
+    return div;
+}
+
 async function enviarMensagem() {
+    if (chatPhase !== 'chat') return;
     const texto = inputTexto.value.trim();
     if (!texto) return;
 
-    limparQuickBtns();
-
-    // Exibe mensagem do usuário imediatamente
-    historicoMsg.innerHTML += '<div class="usuario">' + texto + '</div>';
+    adicionarMensagem('usuario', texto);
     inputTexto.value = '';
-    historicoMsg.scrollTop = historicoMsg.scrollHeight;
+    chatHistorico.push({ role: 'user', content: texto });
 
-    historico.push({ role: 'user', content: texto });
+    // Indicador digitando
+    await new Promise(r => setTimeout(r, 350));
+    const dotEl = document.createElement('div');
+    dotEl.id = 'vix-digitando';
+    dotEl.className = 'bot vix-digitando';
+    dotEl.innerHTML = '<span></span><span></span><span></span>';
+    const chatBox = document.getElementById('historico-mensagens');
+    chatBox.appendChild(dotEl);
+    chatBox.scrollTop = chatBox.scrollHeight;
 
-    // Indicador de digitação
-    setTimeout(function () {
-        historicoMsg.innerHTML += '<div id="digitando" class="bot">✦ digitando...</div>';
-        historicoMsg.scrollTop = historicoMsg.scrollHeight;
-        chamarIA();
-    }, 380);
+    await chamarVix();
 }
 
-// Atalho: Enter no campo de texto
-inputTexto.addEventListener('keydown', function (e) {
-    if (e.key === 'Enter') enviarMensagem();
-});
-
-// Botão enviar (o onclick="enviarMensagem()" no HTML já cobre, mas mantemos o listener como fallback)
-enviarBtn.addEventListener('click', enviarMensagem);
-
-// ── CONTEXTO DO VENDEDOR IA ────────────────────────────────────
-function montarContexto() {
-    const lista = estoque.map(function (m) {
-        return '- ' + m.nome + ' | ' + m.km + ' | ' + m.preco + ' | ' + m.parcela;
-    }).join('\n');
-
-    return 'Você é o VELO, vendedor virtual da ' + loja.nome + '.\n'
-        + 'Responda sempre em português brasileiro de forma simpática e direta.\n'
-        + 'Responda SOMENTE com base nas informações abaixo. Nunca invente motos, preços ou promoções.\n\n'
-        + '=== ESTOQUE ===\n' + lista + '\n\n'
-        + '=== FINANCIAMENTO ===\n'
-        + 'Fórmula Price: i=1,64% a.m. | entrada mínima 20% | parcelas: 12, 24, 36 ou 48x\n'
-        + 'Renda: parcela máxima saudável = 30% da renda mensal\n'
-        + 'Entrada com usada: avaliação gratuita na loja\n\n'
-        + '=== LOJA ===\n'
-        + 'Endereço: ' + loja.endereco + '\n'
-        + 'WhatsApp: ' + loja.whatsapp + '\n'
-        + 'Horário: ' + loja.horario + '\n\n'
-        + 'Máximo 5 linhas por resposta. Use no máximo 1 emoji. Sugira sempre um próximo passo.';
-}
-
-// ── CHAMADA AO BACKEND (/api/chat) ────────────────────────────
-// A chave de API fica segura no servidor (Vercel). O frontend só conhece a rota /api/chat.
-async function chamarIA() {
+async function chamarVix() {
     try {
-        const resposta = await fetch('/api/chat', {
+        const res = await fetch('https://api.anthropic.com/v1/messages', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
-                mensagem: historico[historico.length - 1].content,
-                historico: historico,
-                sistema: montarContexto()
+                model: 'claude-sonnet-4-6',
+                max_tokens: 1000,
+                system: buildSystemPromptVix(motoSelecionada),
+                messages: chatHistorico.map(m => ({ role: m.role, content: m.content }))
             })
         });
 
-        const dados = await resposta.json();
+        const d = await res.json();
+        const full = d.content?.[0]?.text || 'Desculpe, tive um problema. Pode repetir?';
 
-        const digitando = document.getElementById('digitando');
-        if (digitando) digitando.remove();
+        // Remove indicador
+        const dot = document.getElementById('vix-digitando');
+        if (dot) dot.remove();
 
-        if (resposta.ok) {
-            const texto = dados.reply || 'Não consegui processar. Tente novamente!';
-            historico.push({ role: 'assistant', content: texto });
-            historicoMsg.innerHTML += '<div class="bot">' + texto.replace(/\n/g, '<br>') + '</div>';
-        } else {
-            // Exibe mensagem de erro vinda do backend (ex.: rate limit)
-            historicoMsg.innerHTML += '<div class="bot">⚠️ ' + (dados.error || 'Erro no servidor.') + '</div>';
+        // Extrai VELOX_DATA se presente
+        const match = full.match(/<VELOX_DATA>([\s\S]*?)<\/VELOX_DATA>/);
+        const visivel = full.replace(/<VELOX_DATA>[\s\S]*?<\/VELOX_DATA>/g, '').trim();
+
+        chatHistorico.push({ role: 'assistant', content: full });
+        adicionarMensagem('bot', visivel);
+
+        if (match) {
+            try {
+                leadDataCapturado = JSON.parse(match[1].trim());
+                scoreCalculado = calcularScore(leadDataCapturado);
+                // Transição para relatório após delay
+                setTimeout(() => {
+                    chatPhase = 'report';
+                    renderizarRelatorio();
+                }, 1800);
+            } catch(e) { console.error('Parse VELOX_DATA:', e); }
         }
 
-        historicoMsg.scrollTop = historicoMsg.scrollHeight;
-
-    } catch (erro) {
-        const digitando = document.getElementById('digitando');
-        if (digitando) digitando.remove();
-        historicoMsg.innerHTML += '<div class="bot">⚠️ Sem conexão com o servidor. Fale pelo WhatsApp: ' + loja.whatsapp + '</div>';
-        historicoMsg.scrollTop = historicoMsg.scrollHeight;
+    } catch (err) {
+        const dot = document.getElementById('vix-digitando');
+        if (dot) dot.remove();
+        adicionarMensagem('bot', `⚠️ Sem conexão. Fale pelo WhatsApp: <strong>${loja.whatsapp}</strong>`);
     }
 }
+
+// ── Cálculo de score ─────────────────────────────────
+function calcularScore(data) {
+    let s = 0;
+    const renda   = Number(data.renda) || 0;
+    const entrada = Number(data.entrada) || 0;
+    const precoNum = Number(data.precoNum) || 0;
+
+    // Renda vs parcela (40pts)
+    const parcela = precoNum > 0 ? precoNum / 36 : 500;
+    const comp = renda > 0 ? parcela / renda : 1;
+    if      (comp <= 0.15) s += 40;
+    else if (comp <= 0.20) s += 32;
+    else if (comp <= 0.30) s += 22;
+    else if (comp <= 0.40) s += 12;
+    else s += 4;
+
+    // Entrada (30pts)
+    const entMin = precoNum * 0.15;
+    if      (entrada >= precoNum * 0.3) s += 30;
+    else if (entrada >= entMin)          s += 22;
+    else if (entrada >= entMin * 0.5)    s += 13;
+    else if (entrada > 0)                s += 6;
+
+    // Troca (15pts)
+    if (data.troca?.tem) s += 15;
+
+    // Urgência (15pts)
+    if      (data.urgencia === 'imediato') s += 15;
+    else if (data.urgencia === '30dias')   s += 10;
+    else s += 3;
+
+    return Math.min(Math.round(s), 100);
+}
+
+function classificarLead(score) {
+    if (score >= 80) return { label: 'LEAD QUENTE', emoji: '🔥', cor: '#CC0000' };
+    if (score >= 50) return { label: 'LEAD MORNO',  emoji: '⚡', cor: '#F59E0B' };
+    return               { label: 'LEAD FRIO',   emoji: '❄️', cor: '#3B9EFF' };
+}
+
+function fmtBRL(v) {
+    return Number(v).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+}
+
+function amanha() {
+    const d = new Date(); d.setDate(d.getDate() + 1);
+    return d.toLocaleDateString('pt-BR');
+}
+
+// ── Fase: Relatório ──────────────────────────────────
+function renderizarRelatorio() {
+    const widget   = areaDoChat;
+    const chatBox  = widget.querySelector('.chat-box');
+    const inputRow = widget.querySelector('.chat-input-row');
+    inputRow.style.display = 'none';
+
+    const cl = classificarLead(scoreCalculado);
+    const d  = leadDataCapturado;
+
+    // Anima o score
+    let scoreAnim = 0;
+    const r = 54, circ = 2 * Math.PI * r;
+
+    const urgLabels = { imediato: 'Imediatamente 🔥', '30dias': 'Próximos 30 dias ⚡', pesquisando: 'Ainda pesquisando ❄️' };
+
+    chatBox.style.height = 'auto';
+    chatBox.style.maxHeight = '70vh';
+    chatBox.style.overflow = 'auto';
+    chatBox.innerHTML = `
+    <div class="relatorio-wrap" style="animation:msgFadeIn .4s ease both">
+        <div class="rel-title">PRÉ-ANÁLISE COMERCIAL</div>
+        <div class="rel-score-wrap">
+            <svg width="140" height="140" viewBox="0 0 140 140">
+                <circle cx="70" cy="70" r="${r}" fill="none" stroke="#2A2A2A" stroke-width="10"/>
+                <circle id="score-ring" cx="70" cy="70" r="${r}" fill="none" stroke="${cl.cor}"
+                    stroke-width="10" stroke-linecap="round"
+                    stroke-dasharray="0 ${circ}"
+                    stroke-dashoffset="${circ * 0.25}"
+                    style="transition:stroke-dasharray 1.2s ease"/>
+                <text x="70" y="66" text-anchor="middle" fill="${cl.cor}" font-size="32" font-weight="700" font-family="Space Mono,monospace" id="score-num">0</text>
+                <text x="70" y="85" text-anchor="middle" fill="#888" font-size="11">SCORE</text>
+            </svg>
+            <div class="lead-badge" style="background:${cl.cor}22;border-color:${cl.cor}55;color:${cl.cor}">${cl.emoji} ${cl.label}</div>
+        </div>
+
+        <div class="rel-dados">
+            ${relLinha('Nome', d.nome)}
+            ${relLinha('WhatsApp', d.whatsapp)}
+            ${relLinha('Moto de interesse', d.moto)}
+            ${relLinha('Renda mensal', fmtBRL(d.renda))}
+            ${relLinha('Entrada disponível', fmtBRL(d.entrada))}
+            ${relLinha('Moto para troca', d.troca?.tem ? `${d.troca.modelo} ${d.troca.ano} (${d.troca.km})` : 'Não possui')}
+            ${relLinha('Momento de compra', urgLabels[d.urgencia] || d.urgencia)}
+        </div>
+
+        <div class="rel-classif" style="background:${cl.cor}18;border-color:${cl.cor}44">
+            <span style="font-size:12px;color:#888">Classificação</span>
+            <span style="font-size:14px;font-weight:700;color:${cl.cor}">${cl.emoji} ${cl.label}</span>
+        </div>
+
+        <button class="btn-rel-agendar" onclick="irParaAgendamento()">
+            Agendar Atendimento Presencial →
+        </button>
+    </div>`;
+
+    // Anima o score ring
+    const ring    = chatBox.querySelector('#score-ring');
+    const numEl   = chatBox.querySelector('#score-num');
+    const interval = setInterval(() => {
+        scoreAnim += 2;
+        if (scoreAnim >= scoreCalculado) { scoreAnim = scoreCalculado; clearInterval(interval); }
+        const dash = (scoreAnim / 100) * circ;
+        ring.setAttribute('stroke-dasharray', `${dash} ${circ}`);
+        numEl.textContent = scoreAnim;
+    }, 18);
+}
+
+function relLinha(label, val) {
+    return `<div class="rel-linha">
+        <span class="rel-label">${label}</span>
+        <span class="rel-val">${val}</span>
+    </div>`;
+}
+
+// ── Fase: Agendamento ────────────────────────────────
+function irParaAgendamento() {
+    chatPhase = 'schedule';
+    const chatBox = areaDoChat.querySelector('.chat-box');
+    chatBox.innerHTML = `
+    <div class="agendamento-wrap" style="animation:msgFadeIn .4s ease both">
+        <div class="agen-titulo">Escolha o horário</div>
+        <div class="agen-data">Data: <strong>${amanha()}</strong> · VELOX Seminovos, Teresina-PI</div>
+        <div class="agen-slots" id="agen-slots">
+            ${HORARIOS.map(h => `<button class="slot-btn" onclick="selecionarHorario('${h}', this)">🕐 ${h}</button>`).join('')}
+        </div>
+        <div class="agen-sel hidden" id="agen-sel">✅ Horário: <strong id="agen-sel-txt"></strong></div>
+        <button class="btn-rel-agendar" id="btn-confirmar" onclick="confirmarAgendamento()" disabled style="opacity:.4">
+            Confirmar Agendamento
+        </button>
+    </div>`;
+}
+
+function selecionarHorario(h, btn) {
+    horarioSelecionado = h;
+    document.querySelectorAll('.slot-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    const sel = document.getElementById('agen-sel');
+    sel.classList.remove('hidden');
+    document.getElementById('agen-sel-txt').textContent = `${amanha()} às ${h}`;
+    const conf = document.getElementById('btn-confirmar');
+    conf.disabled = false;
+    conf.style.opacity = '1';
+}
+
+async function confirmarAgendamento() {
+    if (!horarioSelecionado || !leadDataCapturado) return;
+    chatPhase = 'done';
+
+    // Salva lead
+    const cl = classificarLead(scoreCalculado);
+    const lead = {
+        id: Date.now(),
+        data: new Date().toLocaleDateString('pt-BR'),
+        hora: new Date().toLocaleTimeString('pt-BR', { hour:'2-digit', minute:'2-digit' }),
+        nome:    leadDataCapturado.nome,
+        whatsapp: leadDataCapturado.whatsapp,
+        moto:    leadDataCapturado.moto,
+        renda:   leadDataCapturado.renda,
+        entrada: leadDataCapturado.entrada,
+        troca:   leadDataCapturado.troca?.tem
+                   ? `${leadDataCapturado.troca.modelo || ''} ${leadDataCapturado.troca.ano || ''}`.trim()
+                   : 'Não',
+        score:   scoreCalculado,
+        classificacao: `${cl.emoji} ${cl.label}`,
+        corClass: cl.cor,
+        urgencia: leadDataCapturado.urgencia,
+        horarioAgendado: `${amanha()} às ${horarioSelecionado}`,
+        status: 'Novo'
+    };
+    await salvarLead(lead);
+
+    // Tela de conclusão
+    const chatBox = areaDoChat.querySelector('.chat-box');
+    chatBox.innerHTML = `
+    <div class="done-wrap" style="animation:msgFadeIn .4s ease both">
+        <div style="font-size:56px;margin-bottom:16px">🏍️</div>
+        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:1px;color:#F5F5F5;margin-bottom:10px">Tudo certo!</h3>
+        <p style="color:#888;font-size:14px;line-height:1.65;margin-bottom:6px">
+            Seu atendimento foi agendado para<br>
+            <strong style="color:#CC0000">${amanha()} às ${horarioSelecionado}</strong>
+        </p>
+        <p style="color:#888;font-size:13px;line-height:1.6;max-width:280px;margin:0 auto 20px">
+            O vendedor já terá seu perfil completo e a estimativa de aprovação em mãos. Venha direto para a fase de proposta! 🎯
+        </p>
+        <div class="done-loja">
+            <strong style="color:#F5F5F5">VELOX Seminovos</strong><br>
+            Av. Frei Serafim, 1234 — Teresina-PI<br>
+            (86) 9 9999-8888
+        </div>
+        <div style="display:flex;gap:10px;margin-top:18px;justify-content:center">
+            <button class="btn-done-ghost" onclick="fecharChat()">Fechar</button>
+            <button class="btn-done-ghost btn-done-admin" onclick="fecharChat();abrirAdmin()">Ver no Painel →</button>
+        </div>
+    </div>`;
+}
+
+// ══ 7. PAINEL ADMIN ═════════════════════════════════
+
+let leadsStorage = [];
+let adminFiltro = 'Todos';
+
+async function carregarLeads() {
+    try {
+        const r = await window.storage.get('velox_leads');
+        if (r?.value) leadsStorage = JSON.parse(r.value);
+    } catch(_) {}
+}
+
+async function salvarLead(lead) {
+    leadsStorage.unshift(lead);
+    try { await window.storage.set('velox_leads', JSON.stringify(leadsStorage)); } catch(_) {}
+    // Atualiza badge do menu admin se estiver aberto
+    const badge = document.getElementById('admin-badge');
+    if (badge) badge.textContent = leadsStorage.length;
+}
+
+async function updateStatusLead(id, novoStatus) {
+    leadsStorage = leadsStorage.map(l => l.id === id ? { ...l, status: novoStatus } : l);
+    try { await window.storage.set('velox_leads', JSON.stringify(leadsStorage)); } catch(_) {}
+}
+
+// Cria e exibe o painel admin
+function abrirAdmin() {
+    let modal = document.getElementById('modal-admin');
+    if (!modal) {
+        modal = document.createElement('div');
+        modal.id = 'modal-admin';
+        modal.className = 'modal-overlay';
+        modal.style.zIndex = '3000';
+        modal.addEventListener('click', (e) => { if (e.target === modal) fecharAdmin(); });
+        document.body.appendChild(modal);
+    }
+    renderizarAdmin(modal);
+    modal.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+}
+
+function fecharAdmin() {
+    const modal = document.getElementById('modal-admin');
+    if (modal) modal.classList.add('hidden');
+    document.body.style.overflow = '';
+}
+
+function renderizarAdmin(modal) {
+    const STATUS = ['Todos','Novo','Contatado','Negociando','Fechado'];
+    const filtrados = adminFiltro === 'Todos' ? leadsStorage : leadsStorage.filter(l => l.status === adminFiltro);
+
+    modal.innerHTML = `
+    <div class="admin-box">
+        <div class="admin-hd">
+            <div>
+                <p class="sec-eye" style="margin-bottom:4px">/ Painel Interno</p>
+                <h2 style="font-family:'Bebas Neue',sans-serif;font-size:36px;letter-spacing:1px;color:#F5F5F5">Leads Capturados</h2>
+                <p style="color:#888;font-size:13px;margin-top:2px">${leadsStorage.length} lead${leadsStorage.length !== 1 ? 's' : ''} capturado${leadsStorage.length !== 1 ? 's' : ''} pela Vix IA</p>
+            </div>
+            <button class="modal-close" onclick="fecharAdmin()" aria-label="Fechar painel">✕</button>
+        </div>
+
+        <div class="admin-stats">
+            ${adminStat('Total', leadsStorage.length, '#F5F5F5')}
+            ${adminStat('Novos', leadsStorage.filter(l=>l.status==='Novo').length, '#3B9EFF')}
+            ${adminStat('Negociando', leadsStorage.filter(l=>l.status==='Negociando').length, '#F59E0B')}
+            ${adminStat('Fechados', leadsStorage.filter(l=>l.status==='Fechado').length, '#22C55E')}
+        </div>
+
+        <div class="admin-filtros">
+            ${STATUS.map(s => `<button class="admin-filtro-btn${adminFiltro===s?' active':''}" onclick="setFiltroAdmin('${s}')">${s}</button>`).join('')}
+        </div>
+
+        <div class="admin-lista" id="admin-lista">
+            ${filtrados.length === 0
+                ? `<div class="admin-vazio">${leadsStorage.length === 0
+                    ? '📋 Nenhum lead ainda. Clique em "Tenho Interesse" em uma moto para testar!'
+                    : `Nenhum lead com status "${adminFiltro}".`}</div>`
+                : filtrados.map(l => adminCard(l)).join('')
+            }
+        </div>
+    </div>`;
+}
+
+function adminStat(label, val, cor) {
+    return `<div class="admin-stat-card">
+        <div style="font-size:12px;color:#888;margin-bottom:4px">${label}</div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:38px;color:${cor};line-height:1">${val}</div>
+    </div>`;
+}
+
+function adminCard(l) {
+    return `<div class="admin-card" style="border-left-color:${l.corClass||'#CC0000'}">
+        <div class="admin-card-col">
+            <div style="font-weight:600;font-size:15px;color:#F5F5F5">${l.nome}</div>
+            <div style="color:#888;font-size:13px;margin-top:3px">${l.whatsapp}</div>
+            <div style="color:#555;font-size:11px;margin-top:2px">📅 ${l.data} ${l.hora}</div>
+        </div>
+        <div class="admin-card-col">
+            <div style="font-weight:600;font-size:14px;color:#F5F5F5">${l.moto}</div>
+            <div style="color:#888;font-size:12px;margin-top:3px">Renda: ${fmtBRL(l.renda)} · Entrada: ${fmtBRL(l.entrada)}</div>
+            ${l.troca !== 'Não' ? `<div style="font-size:12px;color:#888">Troca: ${l.troca}</div>` : ''}
+        </div>
+        <div class="admin-card-col">
+            <div class="lead-badge" style="background:${l.corClass||'#CC0000'}22;border-color:${l.corClass||'#CC0000'}55;color:${l.corClass||'#CC0000'};display:inline-flex;margin-bottom:6px">
+                ${l.classificacao} — ${l.score}pts
+            </div>
+            ${l.horarioAgendado ? `<div style="font-size:12px;color:#888">🕐 ${l.horarioAgendado}</div>` : ''}
+        </div>
+        <div class="admin-card-col admin-card-status">
+            <select onchange="atualizarStatus(${l.id}, this.value)" class="admin-select">
+                <option value="Novo"       ${l.status==='Novo'?'selected':''}>Novo</option>
+                <option value="Contatado"  ${l.status==='Contatado'?'selected':''}>Contatado</option>
+                <option value="Negociando" ${l.status==='Negociando'?'selected':''}>Negociando</option>
+                <option value="Fechado"    ${l.status==='Fechado'?'selected':''}>Fechado</option>
+            </select>
+        </div>
+    </div>`;
+}
+
+async function atualizarStatus(id, status) {
+    await updateStatusLead(id, status);
+}
+
+function setFiltroAdmin(f) {
+    adminFiltro = f;
+    const modal = document.getElementById('modal-admin');
+    if (modal) renderizarAdmin(modal);
+}
+
+// Inicializa leads ao carregar
+carregarLeads();
+
+// ══ 8. MODAL: AVALIAR MOTO ══════════════════════════
+const modalAvaliar = document.getElementById('modal-avaliar');
+const modalClose   = document.getElementById('modal-avaliar-close');
+
+function abrirAvaliarMoto() {
+    modalAvaliar.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+    requestAnimationFrame(() => {
+        const input = modalAvaliar.querySelector('input');
+        if (input) input.focus();
+    });
+}
+function fecharAvaliarMoto() {
+    modalAvaliar.classList.add('hidden');
+    document.body.style.overflow = '';
+    const fb = document.getElementById('avaliar-feedback');
+    if (fb) { fb.textContent = ''; fb.className = 'avaliar-feedback'; }
+}
+if (modalClose) modalClose.addEventListener('click', fecharAvaliarMoto);
+modalAvaliar.addEventListener('click', (e) => { if (e.target === modalAvaliar) fecharAvaliarMoto(); });
+
+function enviarAvaliacao() {
+    const nome   = document.getElementById('av-nome').value.trim();
+    const fone   = document.getElementById('av-telefone').value.trim();
+    const modelo = document.getElementById('av-modelo').value.trim();
+    const ano    = document.getElementById('av-ano').value.trim();
+    const km     = document.getElementById('av-km').value.trim();
+    const fb     = document.getElementById('avaliar-feedback');
+    const btn    = document.getElementById('btn-avaliar-submit');
+    const txt    = document.getElementById('avaliar-btn-txt');
+
+    if (!nome || !fone || !modelo) {
+        fb.textContent = 'Por favor, preencha nome, telefone e modelo da moto.';
+        fb.className = 'avaliar-feedback err';
+        return;
+    }
+    btn.disabled = true;
+    txt.textContent = 'Enviando...';
+    setTimeout(() => {
+        btn.disabled = false;
+        txt.textContent = 'Solicitar Avaliação';
+        fb.textContent = `✅ Perfeito, ${nome}! Nossa equipe entrará em contato pelo ${fone} em breve.`;
+        fb.className = 'avaliar-feedback ok';
+        const msg = encodeURIComponent(
+            `Olá! Gostaria de avaliar minha moto.\nNome: ${nome}\nModelo: ${modelo}${ano?` (${ano})`:''} ${km?`— ${km}`:''}\nTelefone: ${fone}`
+        );
+        setTimeout(() => {
+            window.open(`https://wa.me/5586999998888?text=${msg}`, '_blank', 'noopener,noreferrer');
+            fecharAvaliarMoto();
+        }, 1800);
+    }, 1200);
+}
+
+// ══ 9. FUNÇÕES AUXILIARES ════════════════════════════
+window.abrirChat         = abrirChat;
+window.fecharChat        = fecharChat;
+window.fecharNav         = fecharNav;
+window.abrirAvaliarMoto  = abrirAvaliarMoto;
+window.fecharAvaliarMoto = fecharAvaliarMoto;
+window.interesseMoto     = interesseMoto;
+window.enviarAvaliacao   = enviarAvaliacao;
+window.irParaAgendamento = irParaAgendamento;
+window.selecionarHorario = selecionarHorario;
+window.confirmarAgendamento = confirmarAgendamento;
+window.abrirAdmin        = abrirAdmin;
+window.fecharAdmin       = fecharAdmin;
+window.atualizarStatus   = atualizarStatus;
+window.setFiltroAdmin    = setFiltroAdmin;
