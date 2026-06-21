@@ -161,14 +161,15 @@
                 <h2 class="n-sec-h2" id="events-titulo">Novidades que vão te surpreender</h2>
                 <p class="n-sec-sub">Eventos exclusivos, test-rides e lançamentos especiais para quem vive de moto.</p>
             </div>
-            <a href="#estoque" class="btn-view">
+            <button class="btn-view" onclick="abrirChat()">
                 Ver tudo
                 <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </a>
+            </button>
         </div>
 
         <div class="events-grid">
             <div class="event-main reveal">
+                <img src="images/evento-piaui.webp" alt="Exploração Piauí — 4 dias de aventura" class="event-main-img" loading="lazy">
                 <div class="event-main-bg"></div>
                 <div class="event-main-content">
                     <div class="event-badge">Destaque · Nov 2025</div>
@@ -177,14 +178,14 @@
                 </div>
             </div>
             <div class="event-img-card reveal">
-                <img src="images/moto-hero.webp" alt="Moto Speed Show 2025" loading="lazy">
+                <img src="images/evento-speed-show.webp" alt="Moto Speed Show 2025" loading="lazy">
                 <div class="event-img-label">
                     <h3>Moto Speed Show 2025</h3>
                     <p>Teresina · 500+ participantes</p>
                 </div>
             </div>
             <div class="event-img-card reveal">
-                <img src="images/moto-hero.webp" alt="Test Ride Day" loading="lazy">
+                <img src="images/evento-test-ride.webp" alt="Test Ride Day" loading="lazy">
                 <div class="event-img-label">
                     <h3>Test Ride Day</h3>
                     <p>Dirija antes de decidir</p>
@@ -696,7 +697,7 @@
         <button id="fechar" aria-label="Fechar chat VIX">✕</button>
     </div>
     <div id="historico-mensagens" class="chat-box" role="log" aria-live="polite">
-        <div class="bot">Olá! Sou a <strong>VIX</strong>, consultora da VELOX. 👋<br><br>Clique em <strong>"Ver Detalhes"</strong> em uma moto do estoque para eu gerar sua pré-análise de financiamento!</div>
+        <div class="bot">Olá! Sou a <strong>VIX</strong>, consultora da VELOX. 👋<br><br>Clique em <strong>"Tenho Interesse"</strong> em uma moto do estoque para eu gerar sua pré-análise de financiamento!</div>
     </div>
     <div class="chat-input-row">
         <label for="input-texto" class="sr-only">Digite sua mensagem</label>
