@@ -4,13 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>VELOX — Honda Seminovos | Teresina-PI</title>
-
-    <!-- SEO -->
-    <meta name="description" content="VELOX Seminovos em Teresina-PI. Honda revisadas com financiamento rápido, entrada com sua moto usada e aprovação em 24h. Venha conferir nosso estoque!">
+    <meta name="description" content="VELOX Seminovos em Teresina-PI. Honda revisadas com financiamento rápido, entrada com sua moto usada e aprovação em 24h.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://veloxteresina.com.br/">
-
-    <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://veloxteresina.com.br/">
     <meta property="og:title" content="VELOX — Honda Seminovos | Teresina-PI">
@@ -18,39 +14,21 @@
     <meta property="og:image" content="images/moto-hero.webp">
     <meta property="og:locale" content="pt_BR">
     <meta property="og:site_name" content="VELOX Seminovos">
-
-    <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="VELOX — Honda Seminovos | Teresina-PI">
     <meta name="twitter:description" content="Honda seminovas revisadas, financiamento rápido e entrada facilitada com sua moto usada.">
     <meta name="twitter:image" content="images/moto-hero.webp">
 
-    <!-- Schema.org -->
     <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "AutoDealer",
-      "name": "VELOX Seminovos",
-      "description": "Concessionária Honda de seminovos em Teresina-PI",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Av. Frei Serafim, 1234",
-        "addressLocality": "Teresina",
-        "addressRegion": "PI",
-        "addressCountry": "BR"
-      },
-      "telephone": "+55-86-99999-8888",
-      "openingHours": "Mo-Sa 08:00-18:00",
-      "url": "https://veloxteresina.com.br"
-    }
+    {"@context":"https://schema.org","@type":"AutoDealer","name":"VELOX Seminovos","description":"Concessionária Honda de seminovos em Teresina-PI","address":{"@type":"PostalAddress","streetAddress":"Av. Frei Serafim, 1234","addressLocality":"Teresina","addressRegion":"PI","addressCountry":"BR"},"telephone":"+55-86-99999-8888","openingHours":"Mo-Sa 08:00-18:00","url":"https://veloxteresina.com.br"}
     </script>
 
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Raleway:ital,wght@0,200;0,300;0,400;0,500;0,700;0,900;1,300&family=Space+Mono&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Raleway:ital,wght@0,200;0,300;0,400;0,500;0,700;0,900;1,300&family=Space+Mono&family=Inter:wght@300;400;500;600;700;800&family=Mada:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-<!-- HEADER -->
+<!-- ═══ HEADER ═══ -->
 <header id="header" role="banner">
     <div class="hdr-top">
         <a href="#inicio" class="logo" aria-label="VELOX Honda Seminovos — página inicial">
@@ -61,7 +39,6 @@
             </div>
         </a>
 
-        <!-- BOTÃO HAMBURGUER (mobile) -->
         <button class="hamburger" id="hamburger" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="nav">
             <span class="ham-bar"></span>
             <span class="ham-bar"></span>
@@ -69,7 +46,6 @@
         </button>
 
         <nav id="nav" role="navigation" aria-label="Menu principal">
-            <!-- Botão fechar dentro do menu mobile -->
             <button class="nav-close" id="nav-close" aria-label="Fechar menu">✕</button>
 
             <div class="nav-wrap">
@@ -92,234 +68,457 @@
                     </div>
                 </div>
             </div>
+
             <a href="#financiamento" onclick="fecharNav()">Financiamento</a>
-            <a href="#" onclick="abrirAvaliarMoto(); fecharNav(); return false;">Avaliar Moto</a>
             <a href="#sobre" onclick="fecharNav()">Sobre</a>
             <a href="#contato" onclick="fecharNav()">Contato</a>
-            <a href="https://wa.me/5586999998888" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp VELOX (abre em nova aba)">WhatsApp</a>
-            <a href="#" onclick="abrirAdmin(); fecharNav(); return false;" class="nav-admin-link" aria-label="Painel Admin de Leads">📋 Admin</a>
+
+            <!-- Dropdown ⋯ — só desktop -->
+            <div class="nav-more-wrap" id="nav-more-wrap">
+                <button class="nav-more-btn" id="nav-more-btn" aria-haspopup="true" aria-expanded="false" aria-label="Mais opções">⋯</button>
+                <div class="nav-more-dropdown" id="nav-more-dropdown" role="menu">
+                    <a href="https://wa.me/5586999998888" target="_blank" rel="noopener noreferrer" role="menuitem"><span>💬</span> WhatsApp</a>
+                    <a href="#" onclick="abrirAvaliarMoto(); fecharNav(); return false;" role="menuitem"><span>🔃</span> Avaliar Moto</a>
+                    <a href="#" onclick="abrirAdmin(); fecharNav(); return false;" role="menuitem"><span>📋</span> Admin</a>
+                </div>
+            </div>
+
+            <!-- Itens secundários visíveis só no mobile -->
+            <a href="https://wa.me/5586999998888" target="_blank" rel="noopener noreferrer" class="nav-mobile-only" aria-label="WhatsApp VELOX">WhatsApp</a>
+            <a href="#" onclick="abrirAvaliarMoto(); fecharNav(); return false;" class="nav-mobile-only">Avaliar Moto</a>
+            <a href="#" onclick="abrirAdmin(); fecharNav(); return false;" class="nav-mobile-only nav-admin-link">📋 Admin</a>
+
             <button class="btn-nav" onclick="abrirChat(); fecharNav()">Simular Parcela</button>
         </nav>
     </div>
 </header>
 
-<!-- OVERLAY MOBILE (escurece o fundo ao abrir o menu) -->
 <div class="nav-overlay" id="nav-overlay" aria-hidden="true"></div>
 
-<!-- HERO -->
+<!-- ═══ HERO (PERFEITO — NÃO MEXER) ═══ -->
 <section id="inicio" class="hero" aria-label="Apresentação VELOX Seminovos">
     <div class="hero-bg" aria-hidden="true">
-        <img src="images/moto-hero.webp" class="hero-img" alt="Honda Seminovos VELOX — motocicleta em destaque" loading="eager">
-        <div class="hero-veil"></div>
+        <img src="images/moto-hero.webp" class="hero-img" alt="" loading="eager">
+        <div class="hero-veil-top"></div>
+        <div class="hero-veil-main"></div>
+        <div class="hero-veil-bottom"></div>
     </div>
+
     <div class="hero-content">
-        <h1 class="hero-h1">
-            <span class="h1-thin">Sua próxima</span>
-            <span class="h1-red">Moto</span>
-            <span class="h1-line">começa aqui</span>
+        <div class="hero-eyebrow">
+            <span class="eyebrow-line" aria-hidden="true"></span>
+            <span class="eyebrow-txt">Honda Seminovos · Teresina-PI · Desde 2018</span>
+        </div>
+
+        <h1 class="hero-h1" aria-label="VELOX — Moto Seminovos">
+            <span class="h1-velox">VELOX</span>
+            <span class="h1-moto">MOTO</span>
+            <span class="h1-seminovos">SEMINOVOS</span>
         </h1>
-        <p class="hero-desc">Honda seminovas revisadas, financiamento rápido e entrada facilitada com sua moto usada.</p>
+
+        <p class="hero-desc">Honda revisadas com financiamento rápido,<br>entrada facilitada e aprovação em 24h.</p>
+
         <div class="hero-ctas">
             <button class="btn-primary" onclick="abrirChat()">Falar com a VIX IA</button>
-            <a href="#estoque" class="btn-secondary">Ver Estoque</a>
+            <a href="#estoque" class="btn-secondary">Ver Estoque →</a>
         </div>
+
         <div class="trust-bar" role="list">
-            <div class="trust-item" role="listitem"><span aria-hidden="true">⭐</span><span>4.9 Google Reviews</span></div>
+            <div class="trust-item" role="listitem">
+                <span class="trust-num">4.9<sup>★</sup></span>
+                <span class="trust-lbl">Google Reviews</span>
+            </div>
             <div class="trust-sep" aria-hidden="true"></div>
-            <div class="trust-item" role="listitem"><span aria-hidden="true">🏍️</span><span>+1500 motos entregues</span></div>
+            <div class="trust-item" role="listitem">
+                <span class="trust-num">1.5k</span>
+                <span class="trust-lbl">Motos entregues</span>
+            </div>
             <div class="trust-sep" aria-hidden="true"></div>
-            <div class="trust-item" role="listitem"><span aria-hidden="true">⚡</span><span>Aprovação rápida</span></div>
+            <div class="trust-item" role="listitem">
+                <span class="trust-num">24h</span>
+                <span class="trust-lbl">Aprovação rápida</span>
+            </div>
             <div class="trust-sep" aria-hidden="true"></div>
-            <div class="trust-item" role="listitem"><span aria-hidden="true">📍</span><span>Honda Oficial desde 2018</span></div>
+            <div class="trust-item" role="listitem">
+                <span class="trust-num">6+</span>
+                <span class="trust-lbl">Anos no mercado</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="scroll-hint" aria-hidden="true">
+        <div class="scroll-line"></div>
+        <span class="scroll-txt">Scroll</span>
+    </div>
+</section>
+
+<!-- ═══ EVENTOS (NOVO — do design premium) ═══ -->
+<section class="events-section" aria-labelledby="events-titulo">
+    <div class="wrap">
+        <div class="events-header reveal">
+            <div class="events-header-left">
+                <div class="n-sec-eye">Nossos Eventos</div>
+                <h2 class="n-sec-h2" id="events-titulo">Novidades que vão te surpreender</h2>
+                <p class="n-sec-sub">Eventos exclusivos, test-rides e lançamentos especiais para quem vive de moto.</p>
+            </div>
+            <button class="btn-view" onclick="abrirChat()">
+                Ver tudo
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+        </div>
+
+        <div class="events-grid">
+            <div class="event-main reveal">
+                <div class="event-main-bg"></div>
+                <div class="event-main-content">
+                    <div class="event-badge">Destaque · Nov 2025</div>
+                    <h3 class="event-title">Exploração Piauí<br>4 dias de aventura.</h3>
+                    <p class="event-desc">Um roteiro épico de 4 dias por paisagens do Piauí. Grupos pequenos, motos selecionadas e experiência inesquecível.</p>
+                </div>
+            </div>
+            <div class="event-img-card reveal">
+                <img src="images/moto-hero.webp" alt="Moto Speed Show 2025" loading="lazy">
+                <div class="event-img-label">
+                    <h3>Moto Speed Show 2025</h3>
+                    <p>Teresina · 500+ participantes</p>
+                </div>
+            </div>
+            <div class="event-img-card reveal">
+                <img src="images/moto-hero.webp" alt="Test Ride Day" loading="lazy">
+                <div class="event-img-label">
+                    <h3>Test Ride Day</h3>
+                    <p>Dirija antes de decidir</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="events-dots" aria-hidden="true">
+            <div class="dot active"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
         </div>
     </div>
 </section>
 
-<!-- ESTOQUE -->
-<section id="estoque" class="sec" aria-labelledby="estoque-titulo">
+<!-- ═══ ESTOQUE (extraído do design premium) ═══ -->
+<section id="estoque" class="catalog-section" aria-labelledby="catalog-titulo">
     <div class="wrap">
-        <header class="sec-hd reveal">
-            <p class="sec-eye">/ Estoque</p>
-            <h2 id="estoque-titulo">Seminovos disponíveis</h2>
-            <p class="sec-sub">Todas com revisão técnica completa e documentação em dia</p>
-        </header>
-        <div class="motos-grid">
+        <div class="catalog-header-row">
+            <div class="n-sec-hd reveal">
+                <div class="n-sec-eye">Catálogo</div>
+                <h2 class="n-sec-h2" id="catalog-titulo">Modelos disponíveis</h2>
+                <p class="n-sec-sub">Honda seminovas revisadas com documentação em dia.</p>
+            </div>
+            <div class="catalog-tabs reveal">
+                <button class="tab-btn active" onclick="filterTab(this,'all')">Todos</button>
+                <button class="tab-btn" onclick="filterTab(this,'popular')">Mais Vendidos</button>
+                <button class="tab-btn" onclick="filterTab(this,'recent')">Recentes</button>
+            </div>
+        </div>
 
-            <article class="moto-card reveal" aria-label="CG 160 Start 2024 — R$ 12.500">
-                <div class="card-top dark-cg">
-                    <span class="badge" aria-label="Mais vendida">Mais vendida</span>
-                    <img class="card-moto-img" src="images/cg160-start.webp" alt="Honda CG 160 Start 2024, 8.000 km" loading="lazy">
-                    <div class="card-img-overlay" aria-hidden="true"></div>
+        <div class="catalog-grid">
+
+            <article class="moto-card reveal" data-tags="all popular" aria-label="CG 160 Start 2024">
+                <div class="card-img-wrap">
+                    <span class="card-badge new">Mais Vendida</span>
+                    <img src="images/cg160-start.webp" alt="Honda CG 160 Start 2024" loading="lazy">
                 </div>
                 <div class="card-body">
-                    <h3>CG 160 Start</h3>
-                    <div class="specs" aria-label="2024, 8.000 quilômetros"><span>2024</span><span>8.000 km</span></div>
-                    <div class="price" aria-label="Preço: R$ 12.500"><span class="price-curr">R$</span><span class="price-val">12.500</span></div>
-                    <p class="installment">36× de R$ 408/mês</p>
-                    <button class="btn-card" onclick="interesseMoto('CG 160 Start 2024 por R$ 12.500')">Tenho Interesse</button>
+                    <div class="card-name-row">
+                        <h3 class="card-name">CG 160 Start</h3>
+                        <div class="card-stars" aria-label="4 estrelas">
+                            <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star empty">★</span>
+                        </div>
+                    </div>
+                    <div class="card-specs">
+                        <div class="spec-item"><span class="spec-label">Motor</span><span class="spec-val">160cc</span></div>
+                        <div class="spec-item"><span class="spec-label">Velocidade</span><span class="spec-val">110 km/h</span></div>
+                        <div class="spec-item"><span class="spec-label">Potência</span><span class="spec-val">15.9 Hp</span></div>
+                        <div class="spec-item"><span class="spec-label">Ano</span><span class="spec-val">2024</span></div>
+                    </div>
+                    <div class="card-price-row">
+                        <div class="card-price">
+                            <span class="price-curr">R$</span>
+                            <span class="price-val">12.500</span>
+                        </div>
+                        <span class="card-installment">36× de R$ 408</span>
+                    </div>
+                    <button class="btn-card-detail" onclick="interesseMoto('CG 160 Start 2024 por R$ 12.500')">
+                        Ver Detalhes
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="16" height="16"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </button>
                 </div>
             </article>
 
-            <article class="moto-card reveal" aria-label="CG 160 Fan 2023 — R$ 13.900">
-                <div class="card-top dark-fan">
-                    <img class="card-moto-img" src="images/cg160-fan.webp" alt="Honda CG 160 Fan 2023, 15.000 km" loading="lazy">
-                    <div class="card-img-overlay" aria-hidden="true"></div>
+            <article class="moto-card reveal" data-tags="all popular" aria-label="CG 160 Titan 2023">
+                <div class="card-img-wrap">
+                    <span class="card-badge">Destaque</span>
+                    <img src="images/cg160-titan.webp" alt="Honda CG 160 Titan 2023" loading="lazy">
                 </div>
                 <div class="card-body">
-                    <h3>CG 160 Fan</h3>
-                    <div class="specs" aria-label="2023, 15.000 quilômetros"><span>2023</span><span>15.000 km</span></div>
-                    <div class="price" aria-label="Preço: R$ 13.900"><span class="price-curr">R$</span><span class="price-val">13.900</span></div>
-                    <p class="installment">36× de R$ 454/mês</p>
-                    <button class="btn-card" onclick="interesseMoto('CG 160 Fan 2023 por R$ 13.900')">Tenho Interesse</button>
+                    <div class="card-name-row">
+                        <h3 class="card-name">CG 160 Titan</h3>
+                        <div class="card-stars" aria-label="4 estrelas">
+                            <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star empty">★</span>
+                        </div>
+                    </div>
+                    <div class="card-specs">
+                        <div class="spec-item"><span class="spec-label">Motor</span><span class="spec-val">160cc</span></div>
+                        <div class="spec-item"><span class="spec-label">Velocidade</span><span class="spec-val">115 km/h</span></div>
+                        <div class="spec-item"><span class="spec-label">Potência</span><span class="spec-val">15.9 Hp</span></div>
+                        <div class="spec-item"><span class="spec-label">Ano</span><span class="spec-val">2023</span></div>
+                    </div>
+                    <div class="card-price-row">
+                        <div class="card-price">
+                            <span class="price-curr">R$</span>
+                            <span class="price-val">16.500</span>
+                        </div>
+                        <span class="card-installment">36× de R$ 539</span>
+                    </div>
+                    <button class="btn-card-detail" onclick="interesseMoto('CG 160 Titan 2023 por R$ 16.500')">
+                        Ver Detalhes
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="16" height="16"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </button>
                 </div>
             </article>
 
-            <article class="moto-card reveal" aria-label="CG 160 Titan 2023 — R$ 16.500">
-                <div class="card-top dark-titan">
-                    <span class="badge badge-dest" aria-label="Destaque">Destaque</span>
-                    <img class="card-moto-img" src="images/cg160-titan.webp" alt="Honda CG 160 Titan 2023, 19.000 km" loading="lazy">
-                    <div class="card-img-overlay" aria-hidden="true"></div>
+            <article class="moto-card reveal" data-tags="all recent" aria-label="XRE 190 2023">
+                <div class="card-img-wrap">
+                    <span class="card-badge new">Aventura</span>
+                    <img src="images/xre190.webp" alt="Honda XRE 190 2023" loading="lazy">
                 </div>
                 <div class="card-body">
-                    <h3>CG 160 Titan</h3>
-                    <div class="specs" aria-label="2023, 19.000 quilômetros"><span>2023</span><span>19.000 km</span></div>
-                    <div class="price" aria-label="Preço: R$ 16.500"><span class="price-curr">R$</span><span class="price-val">16.500</span></div>
-                    <p class="installment">36× de R$ 539/mês</p>
-                    <button class="btn-card" onclick="interesseMoto('CG 160 Titan 2023 por R$ 16.500')">Tenho Interesse</button>
+                    <div class="card-name-row">
+                        <h3 class="card-name">XRE 190</h3>
+                        <div class="card-stars" aria-label="5 estrelas">
+                            <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+                        </div>
+                    </div>
+                    <div class="card-specs">
+                        <div class="spec-item"><span class="spec-label">Motor</span><span class="spec-val">190cc</span></div>
+                        <div class="spec-item"><span class="spec-label">Velocidade</span><span class="spec-val">130 km/h</span></div>
+                        <div class="spec-item"><span class="spec-label">Potência</span><span class="spec-val">18.9 Hp</span></div>
+                        <div class="spec-item"><span class="spec-label">Ano</span><span class="spec-val">2023</span></div>
+                    </div>
+                    <div class="card-price-row">
+                        <div class="card-price">
+                            <span class="price-curr">R$</span>
+                            <span class="price-val">18.900</span>
+                        </div>
+                        <span class="card-installment">36× de R$ 618</span>
+                    </div>
+                    <button class="btn-card-detail" onclick="interesseMoto('XRE 190 2023 por R$ 18.900')">
+                        Ver Detalhes
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="16" height="16"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </button>
                 </div>
             </article>
 
-            <article class="moto-card reveal" aria-label="XRE 190 2023 — R$ 18.900">
-                <div class="card-top dark-bros">
-                    <span class="badge badge-dest" aria-label="Aventura">Aventura</span>
-                    <img class="card-moto-img" src="images/xre190.webp" alt="Honda XRE 190 2023, 14.000 km" loading="lazy">
-                    <div class="card-img-overlay" aria-hidden="true"></div>
+            <article class="moto-card reveal" data-tags="all recent" aria-label="PCX 160 2022">
+                <div class="card-img-wrap">
+                    <span class="card-badge premium">Premium</span>
+                    <img src="images/pcx160.webp" alt="Honda PCX 160 2022" loading="lazy">
                 </div>
                 <div class="card-body">
-                    <h3>XRE 190</h3>
-                    <div class="specs" aria-label="2023, 14.000 quilômetros"><span>2023</span><span>14.000 km</span></div>
-                    <div class="price" aria-label="Preço: R$ 18.900"><span class="price-curr">R$</span><span class="price-val">18.900</span></div>
-                    <p class="installment">36× de R$ 618/mês</p>
-                    <button class="btn-card" onclick="interesseMoto('XRE 190 2023 por R$ 18.900')">Tenho Interesse</button>
+                    <div class="card-name-row">
+                        <h3 class="card-name">PCX 160</h3>
+                        <div class="card-stars" aria-label="4 estrelas">
+                            <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star empty">★</span>
+                        </div>
+                    </div>
+                    <div class="card-specs">
+                        <div class="spec-item"><span class="spec-label">Motor</span><span class="spec-val">160cc</span></div>
+                        <div class="spec-item"><span class="spec-label">Velocidade</span><span class="spec-val">125 km/h</span></div>
+                        <div class="spec-item"><span class="spec-label">Potência</span><span class="spec-val">16.3 Hp</span></div>
+                        <div class="spec-item"><span class="spec-label">Ano</span><span class="spec-val">2022</span></div>
+                    </div>
+                    <div class="card-price-row">
+                        <div class="card-price">
+                            <span class="price-curr">R$</span>
+                            <span class="price-val">17.900</span>
+                        </div>
+                        <span class="card-installment">36× de R$ 585</span>
+                    </div>
+                    <button class="btn-card-detail" onclick="interesseMoto('PCX 160 2022 por R$ 17.900')">
+                        Ver Detalhes
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="16" height="16"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </button>
                 </div>
             </article>
 
-            <article class="moto-card reveal" aria-label="PCX 160 2022 — R$ 17.900">
-                <div class="card-top dark-pcx">
-                    <span class="badge badge-prem" aria-label="Premium">Premium</span>
-                    <img class="card-moto-img" src="images/pcx160.webp" alt="Honda PCX 160 2022, 20.000 km" loading="lazy">
-                    <div class="card-img-overlay" aria-hidden="true"></div>
+            <article class="moto-card reveal" data-tags="all popular recent" aria-label="CB 300F Twister 2023">
+                <div class="card-img-wrap">
+                    <span class="card-badge new">Top de Linha</span>
+                    <img src="images/cb300f-twister.webp" alt="Honda CB 300F Twister 2023" loading="lazy">
                 </div>
                 <div class="card-body">
-                    <h3>PCX 160</h3>
-                    <div class="specs" aria-label="2022, 20.000 quilômetros"><span>2022</span><span>20.000 km</span></div>
-                    <div class="price" aria-label="Preço: R$ 17.900"><span class="price-curr">R$</span><span class="price-val">17.900</span></div>
-                    <p class="installment">36× de R$ 585/mês</p>
-                    <button class="btn-card" onclick="interesseMoto('PCX 160 2022 por R$ 17.900')">Tenho Interesse</button>
+                    <div class="card-name-row">
+                        <h3 class="card-name">CB 300F Twister</h3>
+                        <div class="card-stars" aria-label="5 estrelas">
+                            <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+                        </div>
+                    </div>
+                    <div class="card-specs">
+                        <div class="spec-item"><span class="spec-label">Motor</span><span class="spec-val">300cc</span></div>
+                        <div class="spec-item"><span class="spec-label">Velocidade</span><span class="spec-val">160 km/h</span></div>
+                        <div class="spec-item"><span class="spec-label">Potência</span><span class="spec-val">30.0 Hp</span></div>
+                        <div class="spec-item"><span class="spec-label">Ano</span><span class="spec-val">2023</span></div>
+                    </div>
+                    <div class="card-price-row">
+                        <div class="card-price">
+                            <span class="price-curr">R$</span>
+                            <span class="price-val">22.900</span>
+                        </div>
+                        <span class="card-installment">36× de R$ 748</span>
+                    </div>
+                    <button class="btn-card-detail" onclick="interesseMoto('CB 300F Twister 2023 por R$ 22.900')">
+                        Ver Detalhes
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="16" height="16"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </button>
                 </div>
             </article>
 
-            <article class="moto-card reveal" aria-label="CB 300F Twister 2023 — R$ 22.900">
-                <div class="card-top dark-twister">
-                    <span class="badge badge-top" aria-label="Top de linha">Top de linha</span>
-                    <img class="card-moto-img" src="images/cb300f-twister.webp" alt="Honda CB 300F Twister 2023, 17.000 km" loading="lazy">
-                    <div class="card-img-overlay" aria-hidden="true"></div>
+            <article class="moto-card reveal" data-tags="all popular" aria-label="CG 160 Fan 2023">
+                <div class="card-img-wrap">
+                    <img src="images/cg160-fan.webp" alt="Honda CG 160 Fan 2023" loading="lazy">
                 </div>
                 <div class="card-body">
-                    <h3>CB 300F Twister</h3>
-                    <div class="specs" aria-label="2023, 17.000 quilômetros"><span>2023</span><span>17.000 km</span></div>
-                    <div class="price" aria-label="Preço: R$ 22.900"><span class="price-curr">R$</span><span class="price-val">22.900</span></div>
-                    <p class="installment">36× de R$ 748/mês</p>
-                    <button class="btn-card" onclick="interesseMoto('CB 300F Twister 2023 por R$ 22.900')">Tenho Interesse</button>
+                    <div class="card-name-row">
+                        <h3 class="card-name">CG 160 Fan</h3>
+                        <div class="card-stars" aria-label="4 estrelas">
+                            <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star empty">★</span>
+                        </div>
+                    </div>
+                    <div class="card-specs">
+                        <div class="spec-item"><span class="spec-label">Motor</span><span class="spec-val">160cc</span></div>
+                        <div class="spec-item"><span class="spec-label">Velocidade</span><span class="spec-val">110 km/h</span></div>
+                        <div class="spec-item"><span class="spec-label">Potência</span><span class="spec-val">15.9 Hp</span></div>
+                        <div class="spec-item"><span class="spec-label">Ano</span><span class="spec-val">2023</span></div>
+                    </div>
+                    <div class="card-price-row">
+                        <div class="card-price">
+                            <span class="price-curr">R$</span>
+                            <span class="price-val">13.900</span>
+                        </div>
+                        <span class="card-installment">36× de R$ 454</span>
+                    </div>
+                    <button class="btn-card-detail" onclick="interesseMoto('CG 160 Fan 2023 por R$ 13.900')">
+                        Ver Detalhes
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="16" height="16"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </button>
                 </div>
             </article>
 
         </div>
-        <p class="fine-print">*Estimativa com entrada de 20% e taxa de 1,64% a.m. Sujeito a análise de crédito.</p>
+
+        <div class="catalog-show-more reveal">
+            <p style="font-size:12px;color:var(--white-30);margin-bottom:20px">*Estimativa com entrada de 20% e taxa de 1,64% a.m. Sujeito a análise de crédito.</p>
+            <button class="btn-show-more" onclick="interesseMoto('todo o estoque')">
+                Ver mais modelos
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="16" height="16"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+        </div>
     </div>
 </section>
 
-<!-- COMO FUNCIONA -->
-<section id="como-funciona" class="sec sec-alt" aria-labelledby="como-titulo">
+<!-- ═══ COMO FUNCIONA (novo design premium) ═══ -->
+<section id="como-funciona" class="process-section" aria-labelledby="process-titulo">
     <div class="wrap">
-        <header class="sec-hd reveal">
-            <p class="sec-eye">/ Processo</p>
-            <h2 id="como-titulo">Como funciona</h2>
-            <p class="sec-sub">Do interesse à chave na mão em apenas 4 etapas</p>
-        </header>
-        <div class="steps-grid">
-            <div class="step-card reveal" aria-label="Etapa 1: Escolha sua moto">
-                <div class="step-num" aria-hidden="true">01</div>
-                <div class="step-icon" aria-hidden="true">🏍️</div>
-                <h3>Escolha sua moto</h3>
-                <p>Navegue pelo estoque, filtre por preço ou modelo e encontre a Honda ideal para o seu perfil.</p>
+        <div class="n-sec-hd center reveal">
+            <div class="n-sec-eye">Processo</div>
+            <h2 class="n-sec-h2" id="process-titulo">Como funciona</h2>
+            <p class="n-sec-sub">Da escolha à chave na mão em apenas 4 etapas simples.</p>
+        </div>
+        <div class="process-grid">
+            <div class="process-card reveal">
+                <span class="process-num">01</span>
+                <div class="process-icon">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                </div>
+                <h3 class="process-title">Escolha sua moto</h3>
+                <p class="process-desc">Explore o catálogo, filtre por preço ou modelo e encontre a Honda ideal para você.</p>
             </div>
-            <div class="step-card reveal" aria-label="Etapa 2: Fale com a VIX IA">
-                <div class="step-num" aria-hidden="true">02</div>
-                <div class="step-icon" aria-hidden="true">🤖</div>
-                <h3>Fale com a VIX IA</h3>
-                <p>A consultora virtual coleta suas informações, calcula seu score de aprovação e gera um relatório de pré-análise em minutos.</p>
+            <div class="process-card reveal">
+                <span class="process-num">02</span>
+                <div class="process-icon">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                </div>
+                <h3 class="process-title">Fale com a VIX IA</h3>
+                <p class="process-desc">Nossa consultora virtual analisa seu perfil e gera uma pré-análise de crédito em minutos.</p>
             </div>
-            <div class="step-card reveal" aria-label="Etapa 3: Fale com um especialista">
-                <div class="step-num" aria-hidden="true">03</div>
-                <div class="step-icon" aria-hidden="true">💬</div>
-                <h3>Fale com um especialista</h3>
-                <p>Nossa equipe analisa sua proposta e te orienta sobre entrada, documentação e prazos.</p>
+            <div class="process-card reveal">
+                <span class="process-num">03</span>
+                <div class="process-icon">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </div>
+                <h3 class="process-title">Fale com um especialista</h3>
+                <p class="process-desc">Nossa equipe orienta sobre entrada, documentação e prazos. Sem letras miúdas.</p>
             </div>
-            <div class="step-card reveal" aria-label="Etapa 4: Retire sua moto">
-                <div class="step-num" aria-hidden="true">04</div>
-                <div class="step-icon" aria-hidden="true">🔑</div>
-                <h3>Retire sua moto</h3>
-                <p>Assine digitalmente, finalize e saia com a chave na mão. Tudo simples, justo e transparente.</p>
+            <div class="process-card reveal">
+                <span class="process-num">04</span>
+                <div class="process-icon">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
+                <h3 class="process-title">Retire sua moto</h3>
+                <p class="process-desc">Assine digitalmente e saia com a chave na mão. Simples, justo e transparente.</p>
             </div>
         </div>
     </div>
 </section>
 
-<!-- FINANCIAMENTO -->
-<section id="financiamento" class="sec" aria-labelledby="financ-titulo">
+<!-- ═══ FINANCIAMENTO (novo design premium) ═══ -->
+<section id="financiamento" class="financing-section" aria-labelledby="financ-titulo">
     <div class="wrap">
-        <header class="sec-hd reveal">
-            <p class="sec-eye">/ Financiamento</p>
-            <h2 id="financ-titulo">Como você quer pagar?</h2>
-            <p class="sec-sub">Escolha o caminho que cabe no seu bolso</p>
-        </header>
-        <div class="financ-grid">
-            <div class="financ-card reveal">
-                <div class="financ-ico" aria-hidden="true">💳</div>
-                <h3>Financiamento</h3>
-                <p>Saia hoje com a moto. Parcelas fixas com taxa de 1,64% ao mês e aprovação rápida.</p>
-                <ul aria-label="Vantagens do financiamento">
+        <div class="n-sec-hd center reveal">
+            <div class="n-sec-eye">Financiamento</div>
+            <h2 class="n-sec-h2" id="financ-titulo">Como você quer pagar?</h2>
+            <p class="n-sec-sub">Escolha a modalidade que melhor se encaixa no seu bolso e nos seus planos.</p>
+        </div>
+        <div class="financing-grid">
+            <div class="financing-card reveal">
+                <div class="financing-icon">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+                </div>
+                <h3 class="financing-title">Financiamento</h3>
+                <p class="financing-desc">Saia hoje com a moto. Parcelas fixas com taxa de 1,64% ao mês e aprovação rápida sem complicação.</p>
+                <ul class="financing-list">
                     <li>Entrega imediata</li>
                     <li>12 a 48 parcelas</li>
                     <li>Aprovação em 24h</li>
+                    <li>Taxas competitivas</li>
                 </ul>
             </div>
-            <div class="financ-card reveal">
-                <div class="financ-ico" aria-hidden="true">🔄</div>
-                <h3>Consórcio</h3>
-                <p>Sem juros! Pague mensalmente e aguarde sorteio ou use seu FGTS para dar um lance.</p>
-                <ul aria-label="Vantagens do consórcio">
+            <div class="financing-card reveal">
+                <div class="financing-icon">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="17,1 21,5 17,9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7,23 3,19 7,15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+                </div>
+                <h3 class="financing-title">Consórcio</h3>
+                <p class="financing-desc">Sem juros! Pague mensalmente e utilize seu FGTS para dar um lance e antecipar.</p>
+                <ul class="financing-list">
                     <li>Zero juros</li>
                     <li>Parcelas menores</li>
+                    <li>Lance com FGTS</li>
                     <li>Ideal para planejar</li>
                 </ul>
             </div>
-            <div class="financ-card reveal">
-                <div class="financ-ico" aria-hidden="true">🔃</div>
-                <h3>Entrada com Usada</h3>
-                <p>Sua moto atual como parte do pagamento. Avaliação gratuita na hora, sem burocracia.</p>
-                <ul aria-label="Vantagens da entrada com usada">
+            <div class="financing-card reveal">
+                <div class="financing-icon">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                </div>
+                <h3 class="financing-title">Entrada com Usada</h3>
+                <p class="financing-desc">Sua moto atual como parte do pagamento. Avaliação gratuita na hora, sem burocracia e sem complicação.</p>
+                <ul class="financing-list">
                     <li>Avaliação gratuita</li>
-                    <li>Desconta no total</li>
+                    <li>Desconta no valor total</li>
                     <li>Processo simples</li>
+                    <li>Aprovação rápida</li>
                 </ul>
             </div>
         </div>
     </div>
 </section>
 
-<!-- DEPOIMENTOS -->
+<!-- ═══ DEPOIMENTOS (MANTIDO) ═══ -->
 <section id="historia" class="sec historia" aria-labelledby="dep-titulo">
     <div class="historia-bg" aria-hidden="true"><div class="historia-veil"></div></div>
     <div class="wrap historia-wrap">
@@ -328,14 +527,7 @@
             <h2 id="dep-titulo">De carona em carona<br>para a própria moto.</h2>
             <p class="sec-sub">Cada cliente tem uma história. Aqui estão duas que nos orgulham.</p>
         </header>
-        <div class="dep-grid dep-grid-new">
-            <div class="dep-founder-photo reveal">
-                <img src="images/founders.webp" alt="William e João Cláudio — Fundadores da VELOX Seminovos" class="dep-photo-img" loading="lazy">
-                <div class="dep-photo-caption">
-                    <span class="dep-photo-names">William &amp; João Cláudio</span>
-                    <span class="dep-photo-sub">Fundadores · VELOX Seminovos · Teresina-PI</span>
-                </div>
-            </div>
+        <div class="dep-grid-new">
             <div class="dep-cols">
                 <blockquote class="dep reveal">
                     <div class="dep-top">
@@ -345,8 +537,8 @@
                             <span>Mototaxista · Teresina-PI</span>
                         </div>
                     </div>
-                    <p class="dep-quote">Trabalhei dois anos de carona até juntar R$ 2.500. Cheguei na VELOX sem esperança de conseguir financiar. O VELO simulou pra mim, mostrou que minha renda de R$ 2.000 dava pra parcelar em 36x. Em três horas saí com a chave na mão. Hoje sou mototaxista e triplicou minha renda.</p>
-                    <div class="dep-moto" aria-label="Moto adquirida: CG 160 Start 2024, 36 parcelas de R$ 408">🏍️ CG 160 Start 2024 · 36× R$ 408</div>
+                    <p class="dep-quote">Trabalhei dois anos de carona até juntar R$ 2.500. Cheguei na VELOX sem esperança de conseguir financiar. O VIX simulou pra mim, mostrou que minha renda de R$ 2.000 dava pra parcelar em 36x. Em três horas saí com a chave na mão. Hoje sou mototaxista e triplicou minha renda.</p>
+                    <div class="dep-moto">🏍️ CG 160 Start 2024 · 36× R$ 408</div>
                 </blockquote>
                 <blockquote class="dep reveal">
                     <div class="dep-top">
@@ -357,135 +549,107 @@
                         </div>
                     </div>
                     <p class="dep-quote">Sou mãe solo e precisava de renda extra urgente. Dei minha moto antiga como entrada, financiei o restante em 48x. A equipe da VELOX foi incrível — sem julgamento, sem burocracia. A moto me deu liberdade e independência de verdade.</p>
-                    <div class="dep-moto" aria-label="Moto adquirida: XRE 190 2023, entrada com moto usada">🏍️ XRE 190 2023 · Entrada com moto usada</div>
+                    <div class="dep-moto">🏍️ XRE 190 2023 · Entrada com moto usada</div>
                 </blockquote>
             </div>
         </div>
     </div>
 </section>
 
-<!-- SOBRE -->
-<section id="sobre" class="sec" aria-labelledby="sobre-titulo">
-    <div class="wrap sobre-wrap">
-        <div class="sobre-text reveal">
-            <p class="sec-eye">/ Sobre a VELOX</p>
-            <h2 class="sobre-h2" id="sobre-titulo">Nascemos para democratizar o acesso à mobilidade.</h2>
-            <p>Em 2018, dois irmãos de Teresina cansados de ver clientes desistindo por burocracia fundaram a VELOX com uma missão clara: tornar o processo de comprar uma Honda simples, justo e humano.</p>
-            <p>Hoje somos referência em seminovos no Piauí. Cada moto passa por revisão completa antes de entrar no estoque. Nossa consultora virtual <strong>VIX</strong> está disponível 24 horas para pré-qualificar financiamentos, calcular scores de aprovação e agendar atendimentos.</p>
-        </div>
-        <div class="sobre-nums reveal" aria-label="Números da VELOX">
-            <div class="num-cell"><div class="bignum">1.200<sup>+</sup></div><div class="numlbl">Clientes atendidos</div></div>
-            <div class="num-cell"><div class="bignum">98%</div><div class="numlbl">Satisfação garantida</div></div>
-            <div class="num-cell"><div class="bignum">6</div><div class="numlbl">Anos no mercado</div></div>
-            <div class="num-cell"><div class="bignum">24h</div><div class="numlbl">Vendedor virtual ativo</div></div>
-        </div>
-    </div>
-</section>
-
-<!-- CONTATO -->
-<section id="contato" class="sec sec-alt" aria-labelledby="contato-titulo">
+<!-- ═══ SOBRE (novo design premium) ═══ -->
+<section id="sobre" class="about-section" aria-labelledby="sobre-titulo">
     <div class="wrap">
-        <header class="sec-hd reveal">
-            <p class="sec-eye">/ Contato</p>
-            <h2 id="contato-titulo">Vamos conversar.</h2>
-            <p class="sec-sub">Segunda a sábado, 8h às 18h. Venha nos visitar!</p>
-        </header>
-        <div class="contato-wrap">
-            <div class="contato-info reveal">
-                <address>
-                    <div class="info-row"><span aria-hidden="true">📍</span><span>Av. Frei Serafim, 1234 — Centro, Teresina-PI</span></div>
-                    <div class="info-row"><span aria-hidden="true">📞</span><a href="tel:+558699998888" aria-label="Ligar para (86) 9 9999-8888">(86) 9 9999-8888</a></div>
-                    <div class="info-row"><span aria-hidden="true">📧</span><a href="mailto:contato@veloxteresina.com.br" aria-label="Enviar e-mail para contato@veloxteresina.com.br">contato@veloxteresina.com.br</a></div>
-                </address>
-                <a href="https://wa.me/5586999998888" target="_blank" rel="noopener noreferrer" class="btn-wpp" aria-label="Abrir conversa no WhatsApp VELOX (abre em nova aba)">💬 Chamar no WhatsApp</a>
+        <div class="about-grid">
+            <div class="about-text reveal">
+                <div class="n-sec-eye">Sobre a VELOX</div>
+                <h2 class="n-sec-h2 about-h2" id="sobre-titulo">Nascemos para democratizar o acesso à mobilidade.</h2>
+                <p class="about-p">Em 2018, dois irmãos de Teresina cansados de ver clientes desistindo por burocracia fundaram a VELOX com uma missão clara: tornar o processo de comprar uma Honda simples, justo e humano.</p>
+                <p class="about-p">Hoje somos referência em seminovos no Piauí. Cada moto passa por revisão completa antes de entrar no estoque. Nossa consultora virtual <strong>VIX</strong> está disponível 24 horas para pré-qualificar financiamentos.</p>
+                <div class="about-stats">
+                    <div class="stat-card">
+                        <div class="stat-num">1.200+</div>
+                        <div class="stat-label">Clientes atendidos</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-num">98%</div>
+                        <div class="stat-label">Satisfação</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-num">6</div>
+                        <div class="stat-label">Anos no mercado</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-num">24h</div>
+                        <div class="stat-label">Atendimento ativo</div>
+                    </div>
+                </div>
             </div>
-            <div class="contato-map reveal" aria-label="Localização da VELOX no mapa">
-                <div class="map-ph">
-                    <span style="font-size:44px" aria-hidden="true">📍</span>
-                    <p>Av. Frei Serafim, 1234<br>Centro · Teresina-PI</p>
-                    <a href="https://maps.google.com/?q=Av.+Frei+Serafim+1234+Teresina+PI" target="_blank" rel="noopener noreferrer" class="btn-map" aria-label="Ver no Google Maps (abre em nova aba)">Ver no Google Maps →</a>
+            <div class="about-visual reveal">
+                <img src="images/founders.webp" alt="Fundadores VELOX — William e João Cláudio" loading="lazy">
+                <div class="about-badge">
+                    <span class="about-badge-names">William &amp; João Cláudio</span>
+                    <span class="about-badge-sub">Fundadores · VELOX Teresina-PI</span>
                 </div>
             </div>
         </div>
     </div>
 </section>
 
-<!-- TECNOLOGIAS UTILIZADAS -->
-<section id="tecnologias" class="sec tecnologias" aria-labelledby="tech-titulo">
+<!-- ═══ CONTATO (extraído do design premium) ═══ -->
+<section id="contato" class="contact-section" aria-labelledby="contato-titulo">
     <div class="wrap">
-        <header class="sec-hd reveal" style="text-align:center">
-            <p class="sec-eye">/ Stack</p>
-            <h2 id="tech-titulo">Tecnologias utilizadas</h2>
-            <p class="sec-sub">Desenvolvido com ferramentas modernas e de alto desempenho</p>
-        </header>
-        <div class="tech-grid reveal" role="list" aria-label="Tecnologias utilizadas no projeto">
-            <div class="tech-item" role="listitem" aria-label="HTML5">
-                <div class="tech-icon" aria-hidden="true">
-                    <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" width="36" height="36">
-                        <path d="M4 2l2.4 27L16 31l9.6-2 2.4-27H4z" fill="#E44D26"/>
-                        <path d="M16 28.8l7.8-2.2 2-22.6H16v24.8z" fill="#F16529"/>
-                        <path d="M11 12h5V9H8.2l.8 9H16v-3h-4.6l-.4-3zM16 20.5l-3.8-1-.2-2.5H9l.4 5 6.6 1.8V20.5z" fill="#fff"/>
-                        <path d="M16 12v3h4.4l-.4 4.5-4 1v3l6.6-1.8.4-5.7H16v-5z" fill="#EEE"/>
-                    </svg>
+        <div class="n-sec-hd reveal">
+            <div class="n-sec-eye">Contato</div>
+            <h2 class="n-sec-h2" id="contato-titulo">Vamos conversar.</h2>
+            <p class="n-sec-sub">Segunda a sábado, 8h às 18h. Venha nos visitar!</p>
+        </div>
+        <div class="contact-grid">
+            <div class="contact-info reveal">
+                <div class="contact-item">
+                    <div class="contact-item-icon">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    </div>
+                    <div>
+                        <div class="contact-item-label">Endereço</div>
+                        <div class="contact-item-val">Av. Frei Serafim, 1234 — Centro, Teresina-PI</div>
+                    </div>
                 </div>
-                <span>HTML5</span>
+                <div class="contact-item">
+                    <div class="contact-item-icon">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.37 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.37a16 16 0 0 0 6.72 6.72l.87-1.94a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    </div>
+                    <div>
+                        <div class="contact-item-label">Telefone</div>
+                        <div class="contact-item-val"><a href="tel:+558699998888">(86) 9 9999-8888</a></div>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-item-icon">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    </div>
+                    <div>
+                        <div class="contact-item-label">E-mail</div>
+                        <div class="contact-item-val"><a href="mailto:contato@veloxteresina.com.br">contato@veloxteresina.com.br</a></div>
+                    </div>
+                </div>
+                <a href="https://wa.me/5586999998888" target="_blank" rel="noopener noreferrer" class="btn-whatsapp" aria-label="Chamar no WhatsApp">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+                    Chamar no WhatsApp
+                </a>
             </div>
-            <div class="tech-item" role="listitem" aria-label="CSS3">
-                <div class="tech-icon" aria-hidden="true">
-                    <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" width="36" height="36">
-                        <path d="M4 2l2.4 27L16 31l9.6-2 2.4-27H4z" fill="#1572B6"/>
-                        <path d="M16 28.8l7.8-2.2 2-22.6H16v24.8z" fill="#33A9DC"/>
-                        <path d="M16 12h-4.6l-.4-3H16V6H8.2l.8 9H16v-3zm0 8.5-3.8-1-.2-2.5H9l.4 5 6.6 1.8V20.5z" fill="#fff"/>
-                        <path d="M16 12v3h4.4l-.4 4.5-4 1v3l6.6-1.8.4-5.7H16V9h7.6l-.4-3H16v6z" fill="#EEE"/>
-                    </svg>
-                </div>
-                <span>CSS3</span>
-            </div>
-            <div class="tech-item" role="listitem" aria-label="JavaScript">
-                <div class="tech-icon tech-icon--js" aria-hidden="true">
-                    <span style="font-family:'Space Mono',monospace;font-size:22px;font-weight:700;color:#F7DF1E">JS</span>
-                </div>
-                <span>JavaScript</span>
-            </div>
-            <div class="tech-item" role="listitem" aria-label="Inteligência Artificial (Gemini)">
-                <div class="tech-icon" aria-hidden="true">
-                    <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" width="36" height="36">
-                        <circle cx="16" cy="16" r="14" fill="url(#aiGrad)"/>
-                        <path d="M16 8c0 0-2 4-8 4 0 0 4 2 4 8 0 0 2-4 8-4 0 0-4-2-4-8z" fill="white" opacity="0.9"/>
-                        <defs>
-                            <linearGradient id="aiGrad" x1="0" y1="0" x2="32" y2="32">
-                                <stop offset="0%" stop-color="#4285F4"/>
-                                <stop offset="50%" stop-color="#CC0000"/>
-                                <stop offset="100%" stop-color="#F4B400"/>
-                            </linearGradient>
-                        </defs>
-                    </svg>
-                </div>
-                <span>Inteligência Artificial</span>
-            </div>
-            <div class="tech-item" role="listitem" aria-label="Google Maps">
-                <div class="tech-icon" aria-hidden="true">
-                    <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" width="36" height="36">
-                        <path d="M16 3C11 3 7 7 7 12c0 7 9 17 9 17s9-10 9-17c0-5-4-9-9-9z" fill="#EA4335"/>
-                        <circle cx="16" cy="12" r="4" fill="white"/>
-                    </svg>
-                </div>
-                <span>Google Maps</span>
-            </div>
-            <div class="tech-item" role="listitem" aria-label="WhatsApp Business">
-                <div class="tech-icon" aria-hidden="true">
-                    <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" width="36" height="36">
-                        <circle cx="16" cy="16" r="14" fill="#25D366"/>
-                        <path d="M22 19.5c-.3-.1-1.8-.9-2.1-1-.3-.1-.5-.1-.7.1s-.8 1-.9 1.1c-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.4.1-.6.1-.1.3-.3.4-.5.1-.2.1-.3.2-.5 0-.2 0-.4-.1-.5-.1-.1-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.1 2 3 4.8 4.2 1.7.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2z" fill="white"/>
-                    </svg>
-                </div>
-                <span>WhatsApp Business</span>
+            <div class="contact-map reveal" role="region" aria-label="Localização">
+                <div class="map-pin-icon" aria-hidden="true">📍</div>
+                <p>Av. Frei Serafim, 1234<br><strong>Centro · Teresina-PI</strong></p>
+                <a href="https://maps.google.com/?q=Av.+Frei+Serafim+1234+Teresina+PI" target="_blank" rel="noopener noreferrer" class="btn-map">
+                    Ver no Google Maps
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="14" height="14"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                </a>
             </div>
         </div>
     </div>
 </section>
 
-<!-- FOOTER -->
+<!-- ═══ FOOTER ═══ -->
 <footer role="contentinfo">
     <div class="wrap footer-inner">
         <a href="#inicio" class="logo" aria-label="VELOX Honda Seminovos — voltar ao topo">
@@ -500,30 +664,27 @@
     </div>
 </footer>
 
-<!-- BARRA FIXA MOBILE -->
+<!-- ═══ BARRA FIXA MOBILE ═══ -->
 <nav class="mobile-bar" id="mobile-bar" aria-label="Ações rápidas" role="navigation">
-    <a href="https://wa.me/5586999998888" target="_blank" rel="noopener noreferrer" class="mobile-bar-item" aria-label="WhatsApp VELOX">
-        <span aria-hidden="true">💬</span>
-        <span>WhatsApp</span>
+    <a href="https://wa.me/5586999998888" target="_blank" rel="noopener noreferrer" class="mobile-bar-item">
+        <span aria-hidden="true">💬</span><span>WhatsApp</span>
     </a>
-    <a href="#estoque" class="mobile-bar-item" aria-label="Ver estoque de motos" onclick="fecharNav()">
-        <span aria-hidden="true">🏍️</span>
-        <span>Estoque</span>
+    <a href="#estoque" class="mobile-bar-item" onclick="fecharNav()">
+        <span aria-hidden="true">🏍️</span><span>Estoque</span>
     </a>
-    <button class="mobile-bar-item mobile-bar-sim" onclick="abrirChat()" aria-label="Falar com VIX IA">
-        <span aria-hidden="true">🤖</span>
-        <span>VIX IA</span>
+    <button class="mobile-bar-item mobile-bar-sim" onclick="abrirChat()">
+        <span aria-hidden="true">🤖</span><span>VIX IA</span>
     </button>
 </nav>
 
-<!-- CHATBOT FAB -->
-<button id="chat-toggle" class="chat-fab" aria-label="Abrir chat VIX — consultora virtual" aria-expanded="false" aria-controls="area-do-chat">
+<!-- ═══ CHATBOT FAB ═══ -->
+<button id="chat-toggle" class="chat-fab" aria-label="Abrir chat VIX" aria-expanded="false" aria-controls="area-do-chat">
     <span aria-hidden="true">🏍️</span>
     <span>VIX IA</span>
 </button>
 
-<!-- CHATBOT WIDGET -->
-<div id="area-do-chat" class="chat-widget hidden" role="dialog" aria-label="Chat com VIX — consultora virtual" aria-modal="false">
+<!-- ═══ CHATBOT WIDGET ═══ -->
+<div id="area-do-chat" class="chat-widget hidden" role="dialog" aria-label="Chat com VIX" aria-modal="false">
     <div class="chat-hd">
         <div class="chat-hd-left">
             <span class="live-dot" aria-hidden="true"></span>
@@ -534,51 +695,51 @@
         </div>
         <button id="fechar" aria-label="Fechar chat VIX">✕</button>
     </div>
-    <div id="historico-mensagens" class="chat-box" role="log" aria-live="polite" aria-label="Histórico de mensagens">
-        <div class="bot">Olá! Sou a <strong>VIX</strong>, consultora da VELOX. 👋<br><br>Clique em <strong>"Tenho Interesse"</strong> em uma moto do estoque para eu gerar sua pré-análise de financiamento, ou me conte qual modelo você está buscando!</div>
+    <div id="historico-mensagens" class="chat-box" role="log" aria-live="polite">
+        <div class="bot">Olá! Sou a <strong>VIX</strong>, consultora da VELOX. 👋<br><br>Clique em <strong>"Tenho Interesse"</strong> em uma moto do estoque para eu gerar sua pré-análise de financiamento!</div>
     </div>
     <div class="chat-input-row">
-        <label for="input-texto" class="sr-only">Digite sua mensagem para a VIX</label>
-        <input type="text" id="input-texto" placeholder="Ex: quero financiar a CG 160 Fan..." aria-label="Digite sua mensagem">
-        <button id="enviar" aria-label="Enviar mensagem">➤</button>
+        <label for="input-texto" class="sr-only">Digite sua mensagem</label>
+        <input type="text" id="input-texto" placeholder="Ex: quero financiar a CG 160 Fan...">
+        <button id="enviar" aria-label="Enviar">➤</button>
     </div>
 </div>
 
-<!-- MODAL: AVALIAR MOTO -->
+<!-- ═══ MODAL: AVALIAR MOTO ═══ -->
 <div id="modal-avaliar" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-titulo-avaliar">
     <div class="modal-box">
         <div class="modal-hd">
             <div>
                 <p class="sec-eye" style="margin-bottom:6px">/ Avaliação Gratuita</p>
                 <h2 id="modal-titulo-avaliar" class="modal-titulo">Avaliar minha moto</h2>
-                <p class="modal-sub">Preencha os dados abaixo e nossa equipe entra em contato com a avaliação.</p>
+                <p class="modal-sub">Preencha os dados e nossa equipe entra em contato com a avaliação.</p>
             </div>
-            <button class="modal-close" id="modal-avaliar-close" aria-label="Fechar modal de avaliação">✕</button>
+            <button class="modal-close" id="modal-avaliar-close" aria-label="Fechar">✕</button>
         </div>
         <div class="modal-body">
             <div class="form-row">
                 <div class="form-group">
                     <label for="av-nome">Seu nome *</label>
-                    <input type="text" id="av-nome" name="nome" placeholder="Ex: João Silva" autocomplete="name" required>
+                    <input type="text" id="av-nome" placeholder="Ex: João Silva" autocomplete="name" required>
                 </div>
                 <div class="form-group">
                     <label for="av-telefone">Telefone / WhatsApp *</label>
-                    <input type="tel" id="av-telefone" name="telefone" placeholder="(86) 9 9999-0000" autocomplete="tel" required>
+                    <input type="tel" id="av-telefone" placeholder="(86) 9 9999-0000" autocomplete="tel" required>
                 </div>
             </div>
             <div class="form-row">
                 <div class="form-group">
                     <label for="av-modelo">Modelo da moto *</label>
-                    <input type="text" id="av-modelo" name="modelo" placeholder="Ex: Honda CG 160 Fan" required>
+                    <input type="text" id="av-modelo" placeholder="Ex: Honda CG 160 Fan" required>
                 </div>
                 <div class="form-group">
                     <label for="av-ano">Ano</label>
-                    <input type="number" id="av-ano" name="ano" placeholder="Ex: 2021" min="2000" max="2026">
+                    <input type="number" id="av-ano" placeholder="Ex: 2021" min="2000" max="2026">
                 </div>
             </div>
             <div class="form-group">
                 <label for="av-km">Quilometragem aproximada</label>
-                <input type="text" id="av-km" name="km" placeholder="Ex: 25.000 km">
+                <input type="text" id="av-km" placeholder="Ex: 25.000 km">
             </div>
             <button class="btn-avaliar-submit" id="btn-avaliar-submit" onclick="enviarAvaliacao()">
                 <span id="avaliar-btn-txt">Solicitar Avaliação</span>

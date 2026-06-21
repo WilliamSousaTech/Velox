@@ -39,6 +39,16 @@ const observer = new IntersectionObserver((entries) => {
 }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
 document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
+// ══ 3.1 FILTRO DE TABS — CATÁLOGO (ESTOQUE) ═════════
+function filterTab(btn, tag) {
+    document.querySelectorAll('.catalog-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.catalog-grid .moto-card').forEach(card => {
+        const tags = (card.dataset.tags || '').split(' ');
+        card.style.display = (tag === 'all' || tags.includes(tag)) ? '' : 'none';
+    });
+}
+
 // ══ 4. PARALLAX HERO ════════════════════════════════
 const heroImg = document.querySelector('.hero-img');
 const heroSec = document.querySelector('.hero');
@@ -709,3 +719,31 @@ window.abrirAdmin        = abrirAdmin;
 window.fecharAdmin       = fecharAdmin;
 window.atualizarStatus   = atualizarStatus;
 window.setFiltroAdmin    = setFiltroAdmin;
+window.filterTab         = filterTab;
+
+// ══ 13. DROPDOWN "⋯" NAV MORE ═══════════════════════
+const navMoreBtn      = document.getElementById('nav-more-btn');
+const navMoreDropdown = document.getElementById('nav-more-dropdown');
+const navMoreWrap     = document.getElementById('nav-more-wrap');
+
+if (navMoreBtn && navMoreDropdown && navMoreWrap) {
+    navMoreBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = navMoreDropdown.classList.toggle('open');
+        navMoreBtn.setAttribute('aria-expanded', isOpen.toString());
+    });
+
+    document.addEventListener('click', (e) => {
+        if (!navMoreWrap.contains(e.target)) {
+            navMoreDropdown.classList.remove('open');
+            navMoreBtn.setAttribute('aria-expanded', 'false');
+        }
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            navMoreDropdown.classList.remove('open');
+            navMoreBtn.setAttribute('aria-expanded', 'false');
+        }
+    });
+}
