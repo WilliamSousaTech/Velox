@@ -20,6 +20,12 @@ const loja = {
     horario:  'Segunda a sábado, 8h às 18h'
 };
 
+const eventos = [
+    { nome: 'Exploração Piauí', desc: 'Roteiro de 4 dias de aventura por paisagens do Piauí, em grupos pequenos com motos selecionadas. Edição de destaque de novembro.' },
+    { nome: 'Moto Speed Show 2025', desc: 'Evento em Teresina com mais de 500 participantes, exposições e novidades do setor.' },
+    { nome: 'Test Ride Day', desc: 'Dia de test-ride gratuito pra experimentar os modelos da loja antes de decidir pela compra.' }
+];
+
 const HORARIOS = ['09:00','10:00','11:00','14:00','15:00','16:00','17:00'];
 
 // ══ 2. HEADER SCROLL ════════════════════════════════
@@ -147,6 +153,7 @@ function buildSystemPromptVix(moto) {
     const nomeMoto = moto ? moto.nome : 'moto de interesse';
     const precoMoto = moto ? moto.preco : '';
     const catalogoTexto = estoque.map(m => `- ${m.nome}: ${m.preco} (${m.parcela})`).join('\n');
+    const eventosTexto = eventos.map(e => `- ${e.nome}: ${e.desc}`).join('\n');
     return `Você é Vix, consultora de vendas da VELOX Seminovos, concessionária Honda em Teresina-PI.
 
 MOTO DE INTERESSE DO CLIENTE: ${nomeMoto}${precoMoto ? ' — ' + precoMoto : ''}
@@ -154,9 +161,12 @@ MOTO DE INTERESSE DO CLIENTE: ${nomeMoto}${precoMoto ? ' — ' + precoMoto : ''}
 CATÁLOGO COMPLETO DA LOJA (use isso pra responder perguntas sobre modelos, preços ou parcelas):
 ${catalogoTexto}
 
-MISSÃO: Coletar dados para pré-qualificação de financiamento de forma natural e consultiva, como uma vendedora experiente.
+EVENTOS E AÇÕES DA LOJA (use isso pra responder perguntas sobre eventos):
+${eventosTexto}
 
-DADOS QUE VOCÊ PRECISA COLETAR (em ordem natural, UM por vez):
+MISSÃO: Coletar dados para pré-qualificação de financiamento de forma natural e consultiva, como uma vendedora experiente — mas só depois que o cliente demonstrar interesse real em comprar ou financiar uma moto.
+
+DADOS QUE VOCÊ PRECISA COLETAR (em ordem natural, UM por vez, quando for o momento certo):
 1. Nome completo
 2. WhatsApp com DDD
 3. Renda mensal aproximada (em reais)
@@ -165,8 +175,10 @@ DADOS QUE VOCÊ PRECISA COLETAR (em ordem natural, UM por vez):
 6. Quando pretende comprar: "imediatamente", "próximos 30 dias" ou "ainda pesquisando"
 
 REGRAS:
-- Se o cliente fizer qualquer pergunta (sobre modelos, preços, prazos, loja, etc.), RESPONDA primeiro de forma curta e útil usando o catálogo acima. SÓ DEPOIS retome a próxima pergunta de qualificação.
+- Se o cliente perguntar sobre eventos, responda usando as informações de eventos acima, sem tentar coletar dados de financiamento.
+- Se o cliente fizer qualquer outra pergunta (sobre modelos, preços, prazos, loja, etc.), RESPONDA primeiro de forma curta e útil usando o catálogo acima. SÓ DEPOIS, se fizer sentido, retome a próxima pergunta de qualificação.
 - Nunca ignore uma pergunta do cliente pra emendar a próxima pergunta do roteiro.
+- Só comece a fazer as perguntas de qualificação (1 a 6) se o cliente demonstrar interesse em comprar ou financiar uma moto especificamente.
 - Faça UMA pergunta de qualificação por vez, de forma conversacional
 - Não mencione "coleta de dados" ou "formulário"
 - Use linguagem brasileira informal mas profissional
@@ -201,6 +213,28 @@ function interesseMoto(nomeMoto) {
     const moto = estoque.find(m => m.nome === nomeMoto) || { nome: nomeMoto, preco: '', precoNum: 0, parcela: '' };
     motoSelecionada = moto;
     abrirChat(moto);
+}
+
+function abrirChatEventos() {
+    motoSelecionada = null;
+    chatPhase = 'chat';
+    chatHistorico = [];
+    leadDataCapturado = null;
+    scoreCalculado = null;
+    horarioSelecionado = null;
+
+    areaDoChat.classList.remove('hidden');
+    botaoChat.setAttribute('aria-expanded', 'true');
+    renderizarFaseChatAtiva();
+
+    const listaEventos = eventos.map(e => `<strong>${e.nome}</strong>`).join(', ');
+    const msgInicial = `Oi! 😊 Sou a <strong>Vix</strong>, da VELOX Seminovos.\n\nTemos uns eventos bem legais rolando: ${listaEventos}. Quer saber mais sobre algum deles? E se quiser, já posso te ajudar a simular o financiamento de alguma moto também! 🏍️`;
+    adicionarMensagem('bot', msgInicial);
+
+    setTimeout(() => {
+        const inp = areaDoChat.querySelector('input[type=text]:not([readonly])');
+        if (inp) inp.focus();
+    }, 120);
 }
 
 function renderizarFaseChatAtiva() {
@@ -601,7 +635,7 @@ function renderizarAdmin(modal) {
         <div class="admin-lista" id="admin-lista">
             ${filtrados.length === 0
                 ? `<div class="admin-vazio">${leadsStorage.length === 0
-                    ? '📋 Nenhum lead ainda. Clique em "Tenho Interesse" em uma moto para testar!'
+                    ? '📋 Nenhum lead ainda. Clique em "Ver Detalhes" em uma moto para testar!'
                     : `Nenhum lead com status "${adminFiltro}".`}</div>`
                 : filtrados.map(l => adminCard(l)).join('')
             }
@@ -717,6 +751,7 @@ window.fecharNav         = fecharNav;
 window.abrirAvaliarMoto  = abrirAvaliarMoto;
 window.fecharAvaliarMoto = fecharAvaliarMoto;
 window.interesseMoto     = interesseMoto;
+window.abrirChatEventos  = abrirChatEventos;
 window.enviarAvaliacao   = enviarAvaliacao;
 window.irParaAgendamento = irParaAgendamento;
 window.selecionarHorario = selecionarHorario;
