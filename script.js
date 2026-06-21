@@ -2,6 +2,19 @@
  * VELOX Seminovos — script.js
  */
 
+// ══ 0. SESSÃO + GUARDA DE ROLE (cliente x vendedor) ══
+// Inserido p/ segregar acesso ao painel de leads. Sem Firebase Auth (hardcoded, ver login.html).
+const veloxUser = JSON.parse(sessionStorage.getItem('velox_user') || 'null');
+if (!veloxUser) {
+    location.href = 'login.html';
+}
+function logoutVelox() {
+    sessionStorage.removeItem('velox_user');
+    if (window.auth && window.fbAuth) window.fbAuth.signOut(window.auth).catch(() => {});
+    location.href = 'login.html';
+}
+window.logoutVelox = logoutVelox;
+
 // ══ 1. DADOS ════════════════════════════════════════
 const estoque = [
     { nome:'CG 160 Start 2024',    km:'8.000 km',  preco:'R$ 12.500', precoNum:12500, parcela:'36× R$ 408' },
@@ -561,35 +574,46 @@ async function confirmarAgendamento() {
         </div>
         <div style="display:flex;gap:10px;margin-top:18px;justify-content:center">
             <button class="btn-done-ghost" onclick="fecharChat()">Fechar</button>
-            <button class="btn-done-ghost btn-done-admin" onclick="fecharChat();abrirAdmin()">Ver no Painel →</button>
+            ${veloxUser?.role === 'vendedor' ? `<button class="btn-done-ghost btn-done-admin" onclick="fecharChat();abrirAdmin()">Ver no Painel →</button>` : ''}
         </div>
     </div>`;
 }
 
-// ══ 10. PAINEL ADMIN ════════════════════════════════
+// ══ 10. PAINEL ADMIN (persistência Firestore — compartilhada entre PCs) ═
 let leadsStorage = [];
 let adminFiltro = 'Todos';
+const FIRESTORE_LEADS = 'leads'; // nome da coleção no Firestore
 
-async function carregarLeads() {
-    try {
-        const r = await window.storage.get('velox_leads');
-        if (r?.value) leadsStorage = JSON.parse(r.value);
-    } catch(_) {}
+// Só assina os dados em tempo real se for vendedor logado
+function carregarLeads() {
+    if (!window.db || veloxUser?.role !== 'vendedor') return;
+    const q = window.fb.query(window.fb.collection(window.db, FIRESTORE_LEADS), window.fb.orderBy('criadoEm', 'desc'));
+    window.fb.onSnapshot(q, (snap) => {
+        leadsStorage = snap.docs.map(d => ({ firestoreId: d.id, ...d.data() }));
+        const badge = document.getElementById('admin-badge');
+        if (badge) badge.textContent = leadsStorage.length;
+        const modal = document.getElementById('modal-admin');
+        if (modal && !modal.classList.contains('hidden')) renderizarAdmin(modal);
+    }, (err) => console.error('Firestore onSnapshot:', err));
 }
 
+// Chamada pelo chatbot quando o cliente confirma o agendamento (ver confirmarAgendamento)
 async function salvarLead(lead) {
-    leadsStorage.unshift(lead);
-    try { await window.storage.set('velox_leads', JSON.stringify(leadsStorage)); } catch(_) {}
-    const badge = document.getElementById('admin-badge');
-    if (badge) badge.textContent = leadsStorage.length;
+    if (!window.db) { console.warn('Firestore não configurado — lead não persistido.'); return; }
+    try {
+        await window.fb.addDoc(window.fb.collection(window.db, FIRESTORE_LEADS), { ...lead, criadoEm: window.fb.serverTimestamp() });
+    } catch (e) { console.error('Firestore salvarLead:', e); }
 }
 
-async function updateStatusLead(id, novoStatus) {
-    leadsStorage = leadsStorage.map(l => l.id === id ? { ...l, status: novoStatus } : l);
-    try { await window.storage.set('velox_leads', JSON.stringify(leadsStorage)); } catch(_) {}
+async function atualizarStatus(firestoreId, novoStatus) {
+    if (!window.db || !firestoreId) return;
+    try {
+        await window.fb.updateDoc(window.fb.doc(window.db, FIRESTORE_LEADS, firestoreId), { status: novoStatus });
+    } catch (e) { console.error('Firestore atualizarStatus:', e); }
 }
 
 function abrirAdmin() {
+    if (veloxUser?.role !== 'vendedor') return; // cliente nunca acessa o painel
     let modal = document.getElementById('modal-admin');
     if (!modal) {
         modal = document.createElement('div');
@@ -670,7 +694,7 @@ function adminCard(l) {
             ${l.horarioAgendado ? `<div style="font-size:12px;color:#888">🕐 ${l.horarioAgendado}</div>` : ''}
         </div>
         <div class="admin-card-col admin-card-status">
-            <select onchange="atualizarStatus(${l.id}, this.value)" class="admin-select">
+            <select onchange="atualizarStatus('${l.firestoreId}', this.value)" class="admin-select">
                 <option value="Novo"       ${l.status==='Novo'?'selected':''}>Novo</option>
                 <option value="Contatado"  ${l.status==='Contatado'?'selected':''}>Contatado</option>
                 <option value="Negociando" ${l.status==='Negociando'?'selected':''}>Negociando</option>
@@ -680,17 +704,11 @@ function adminCard(l) {
     </div>`;
 }
 
-async function atualizarStatus(id, status) {
-    await updateStatusLead(id, status);
-}
-
 function setFiltroAdmin(f) {
     adminFiltro = f;
     const modal = document.getElementById('modal-admin');
     if (modal) renderizarAdmin(modal);
 }
-
-carregarLeads();
 
 // ══ 11. MODAL: AVALIAR MOTO ═════════════════════════
 const modalAvaliar = document.getElementById('modal-avaliar');
@@ -789,3 +807,33 @@ if (navMoreBtn && navMoreDropdown && navMoreWrap) {
         }
     });
 }
+
+// ══ 14. UI POR ROLE (cliente x vendedor) + BOOT DOS LEADS ═══════════
+document.addEventListener('DOMContentLoaded', () => {
+    if (veloxUser) {
+        const badge = document.createElement('div');
+        badge.id = 'velox-user-badge';
+        badge.style.cssText = 'position:fixed;top:14px;right:78px;z-index:310;font-size:11px;color:rgba(245,245,245,.65);background:rgba(10,10,10,.55);backdrop-filter:blur(6px);padding:6px 12px;border-radius:20px;border:1px solid rgba(255,255,255,.08);display:flex;align-items:center;gap:8px;white-space:nowrap';
+        badge.innerHTML = `Olá, <strong style="color:#F5F5F5">${veloxUser.nome}</strong> · <a href="#" onclick="logoutVelox();return false;" style="color:#CC0000">Sair</a>`;
+        document.body.appendChild(badge);
+    }
+    // Cliente nunca vê os links nem o painel de Admin
+    if (veloxUser?.role !== 'vendedor') {
+        document.querySelectorAll('.nav-admin-link').forEach(el => el.style.display = 'none');
+    }
+});
+
+// O módulo Firebase (no <head>) é deferred e dispara este evento quando window.db/auth estão prontos.
+// A checagem de verdade é aqui: sessionStorage diz a UI o que mostrar, mas quem decide se os
+// dados realmente carregam é o Firebase Auth (a regra do Firestore exige request.auth != null).
+window.addEventListener('firebase-ready', () => {
+    if (veloxUser?.role !== 'vendedor') return;
+    window.fbAuth.onAuthStateChanged(window.auth, (fbUser) => {
+        if (fbUser) {
+            carregarLeads();
+        } else {
+            // sessionStorage dizia "vendedor" mas não tem sessão Firebase válida — chuta pro login
+            logoutVelox();
+        }
+    });
+});

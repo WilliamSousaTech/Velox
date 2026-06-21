@@ -25,6 +25,10 @@
 
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Raleway:ital,wght@0,200;0,300;0,400;0,500;0,700;0,900;1,300&family=Space+Mono&family=Inter:wght@300;400;500;600;700;800&family=Mada:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+
+    <!-- Firebase: configure suas chaves em firebase-config.js -->
+    <script src="firebase-config.js"></script>
+    <script type="module" src="firebase-init.js"></script>
 </head>
 <body>
 
@@ -79,7 +83,7 @@
                 <div class="nav-more-dropdown" id="nav-more-dropdown" role="menu">
                     <a href="https://wa.me/5586999998888" target="_blank" rel="noopener noreferrer" role="menuitem"><span>💬</span> WhatsApp</a>
                     <a href="#" onclick="abrirAvaliarMoto(); fecharNav(); return false;" role="menuitem"><span>🔃</span> Avaliar Moto</a>
-                    <a href="#" onclick="abrirAdmin(); fecharNav(); return false;" role="menuitem"><span>📋</span> Admin</a>
+                    <a href="#" onclick="abrirAdmin(); fecharNav(); return false;" role="menuitem" class="nav-admin-link"><span>📋</span> Admin</a>
                 </div>
             </div>
 

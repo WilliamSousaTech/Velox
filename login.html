@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login — VELOX Seminovos</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Raleway:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="firebase-config.js"></script>
+<script type="module" src="firebase-init.js"></script>
+<style>
+  :root{--bg:#0D0D0D;--card:#1E1E1E;--red:#CC0000;--red2:#E8000A;--border:rgba(255,255,255,.08);--muted:#888}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg);color:#F5F5F5;font-family:'Raleway',Arial,sans-serif}
+  .box{background:var(--card);padding:40px 36px;border-radius:10px;width:320px;border:1px solid var(--border);box-shadow:0 24px 60px rgba(0,0,0,.5)}
+  h1{font-family:'Bebas Neue',sans-serif;color:var(--red);text-align:center;letter-spacing:2px;margin:0 0 6px;font-size:34px}
+  .sub{text-align:center;color:var(--muted);font-size:12px;margin:0 0 24px}
+  .tabs{display:flex;margin-bottom:20px;border-bottom:1px solid var(--border)}
+  .tab{flex:1;text-align:center;padding:10px;cursor:pointer;border-bottom:2px solid transparent;color:var(--muted);font-size:13px;font-weight:600;user-select:none}
+  .tab.active{border-bottom-color:var(--red);color:#fff}
+  input{width:100%;padding:12px 14px;margin:8px 0;background:#2A2A2A;border:1px solid var(--border);color:#fff;border-radius:6px;font-size:14px;font-family:inherit}
+  input:focus{outline:none;border-color:var(--red)}
+  button{width:100%;padding:12px;margin-top:8px;background:var(--red);border:none;color:#fff;font-weight:700;letter-spacing:.5px;cursor:pointer;border-radius:6px;transition:background .2s;font-size:14px}
+  button:hover{background:var(--red2)}
+  .err{color:#f87171;font-size:12px;text-align:center;margin-top:10px;min-height:16px}
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>VELOX</h1>
+  <p class="sub">Acesso ao sistema</p>
+
+  <div class="tabs">
+    <div class="tab active" id="tab-c" onclick="aba('c')">Cliente</div>
+    <div class="tab" id="tab-v" onclick="aba('v')">Vendedor</div>
+  </div>
+
+  <div id="painel-c">
+    <input id="n" placeholder="Seu nome completo" autocomplete="name">
+    <button onclick="lc()">Entrar</button>
+  </div>
+
+  <div id="painel-v" style="display:none">
+    <input id="e" placeholder="E-mail" autocomplete="username">
+    <input id="s" type="password" placeholder="Senha" autocomplete="current-password">
+    <button id="btn-v" onclick="lv()">Acessar Painel</button>
+  </div>
+
+  <p class="err" id="erro"></p>
+</div>
+
+<script>
+function aba(x) {
+    document.getElementById('tab-c').classList.toggle('active', x === 'c');
+    document.getElementById('tab-v').classList.toggle('active', x === 'v');
+    document.getElementById('painel-c').style.display = x === 'c' ? 'block' : 'none';
+    document.getElementById('painel-v').style.display = x === 'v' ? 'block' : 'none';
+    document.getElementById('erro').textContent = '';
+}
+
+function lc() {
+    const n = document.getElementById('n').value.trim();
+    if (!n) { document.getElementById('erro').textContent = 'Digite seu nome.'; return; }
+    sessionStorage.setItem('velox_user', JSON.stringify({ nome: n, role: 'cliente' }));
+    location.href = 'index.html';
+}
+
+// Vendedor é criado no Firebase Console > Authentication > Users (não tem cadastro público aqui de propósito)
+async function lv() {
+    const e = document.getElementById('e').value.trim();
+    const s = document.getElementById('s').value;
+    const erro = document.getElementById('erro');
+    const btn = document.getElementById('btn-v');
+    erro.textContent = '';
+
+    if (!window.auth || !window.fbAuth) {
+        erro.textContent = 'Firebase ainda não carregou — configure firebase-config.js.';
+        return;
+    }
+    btn.disabled = true;
+    btn.textContent = 'Entrando...';
+    try {
+        const cred = await window.fbAuth.signInWithEmailAndPassword(window.auth, e, s);
+        sessionStorage.setItem('velox_user', JSON.stringify({ nome: cred.user.email.split('@')[0], role: 'vendedor' }));
+        location.href = 'index.html';
+    } catch (err) {
+        erro.textContent = 'Acesso negado.';
+        btn.disabled = false;
+        btn.textContent = 'Acessar Painel';
+    }
+}
+
+document.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Enter') {
+        document.getElementById('painel-c').style.display !== 'none' ? lc() : lv();
+    }
+});
+</script>
+</body>
+</html>

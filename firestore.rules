@@ -1,0 +1,9 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /leads/{doc} {
+      allow create: if true;                 // formulário público de agendamento
+      allow read, update: if request.auth != null;  // só vendedor autenticado
+    }
+  }
+}
