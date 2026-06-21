@@ -893,16 +893,22 @@ footer { background: var(--bg); border-top: 1px solid var(--border); padding: 40
     overflow: hidden;
     min-height: 400px;
 }
+.event-main-img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: center;
+    transition: transform .5s var(--ease, ease);
+}
+.event-main:hover .event-main-img { transform: scale(1.04); }
 .event-main-bg {
     position: absolute;
     inset: 0;
-    background: linear-gradient(135deg, #0a0000 0%, #1a0000 100%);
+    background: linear-gradient(135deg, rgba(10,0,0,.35) 0%, rgba(26,0,0,.55) 100%);
 }
 .event-main-bg::after {
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(to top, rgba(0,0,0,.9) 0%, rgba(0,0,0,.2) 60%, transparent 100%);
+    background: linear-gradient(to top, rgba(0,0,0,.92) 0%, rgba(0,0,0,.35) 60%, rgba(0,0,0,.1) 100%);
 }
 .event-main-content { position: relative; z-index: 2; }
 
