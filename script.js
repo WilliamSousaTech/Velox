@@ -344,6 +344,10 @@ async function enviarMensagem() {
     const texto = inputTexto.value.trim();
     if (!texto) return;
 
+    // ── trava input enquanto aguarda resposta da IA ──
+    inputTexto.disabled = true;
+    enviarBtn.disabled  = true;
+
     adicionarMensagem('usuario', texto);
     inputTexto.value = '';
     chatHistorico.push({ role: 'user', content: texto });
@@ -358,6 +362,11 @@ async function enviarMensagem() {
     chatBox.scrollTop = chatBox.scrollHeight;
 
     await chamarVix();
+
+    // ── libera input após resposta (ou erro) ──
+    inputTexto.disabled = false;
+    enviarBtn.disabled  = false;
+    inputTexto.focus();
 }
 
 // ══ 6-A. ABSTRAÇÃO DE IA COM FALLBACK ═══════════════
@@ -573,6 +582,10 @@ function selecionarHorario(h, btn) {
 
 async function confirmarAgendamento() {
     if (!horarioSelecionado || !leadDataCapturado) return;
+    // ── impede duplo clique / chamada duplicada ──
+    const btnConf = document.getElementById('btn-confirmar');
+    if (btnConf) { btnConf.disabled = true; btnConf.style.opacity = '.4'; }
+    if (chatPhase === 'done') return;
     chatPhase = 'done';
 
     const cl = classificarLead(scoreCalculado);
