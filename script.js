@@ -3,7 +3,7 @@
  */
 
 // ══ 0. SESSÃO + GUARDA DE ROLE (cliente x vendedor) ══
-// Inserido p/ segregar acesso ao painel de leads. Sem Firebase Auth (hardcoded, ver login.html).
+// Sem Firebase Auth pro cliente (hardcoded, ver login.html). Vendedor passa por Firebase Auth real.
 const veloxUser = JSON.parse(sessionStorage.getItem('velox_user') || 'null');
 if (!veloxUser) {
     location.href = 'login.html';
@@ -40,6 +40,25 @@ const eventos = [
 ];
 
 const HORARIOS = ['09:00','10:00','11:00','14:00','15:00','16:00','17:00'];
+
+// ══ 1.1 PERFIL DE VENDA POR MOTO (alimenta a proposta da VIX) ══
+const perfilMotos = {
+    'CG 160 Start 2024':    { perfil: 'primeira moto, começando a trabalhar de moto (app, entrega)', argumento: 'menor parcela do estoque — ideal pra quem precisa começar a rodar logo' },
+    'CG 160 Fan 2023':      { perfil: 'uso diário, foco em manutenção barata', argumento: 'peça mais acessível do mercado e consumo de combustível baixo' },
+    'CG 160 Titan 2023':    { perfil: 'já rodou de CG e quer upgrade de potência', argumento: 'mais força que a Fan mantendo a economia da família CG' },
+    'XRE 190 2023':         { perfil: 'estrada, viagem, ruas sem asfalto', argumento: 'suspensão mais alta e motor maior pra aguentar estrada ruim' },
+    'PCX 160 2022':         { perfil: 'conforto urbano, executivo, sem trocar marcha', argumento: 'automática com painel digital — categoria acima das CG' },
+    'CB 300F Twister 2023': { perfil: 'já tem estrada, quer subir de cilindrada', argumento: 'porta de entrada pra categoria esportiva, maior valor de revenda' }
+};
+
+function buildPerfilTexto() {
+    return estoque.map(m => {
+        const p = perfilMotos[m.nome];
+        return p
+            ? `- ${m.nome} (${m.preco}, ${m.parcela}): perfil ideal = ${p.perfil}. Argumento de venda = ${p.argumento}.`
+            : `- ${m.nome} (${m.preco}, ${m.parcela})`;
+    }).join('\n');
+}
 
 // ══ 2. HEADER SCROLL ════════════════════════════════
 const header = document.getElementById('header');
@@ -162,49 +181,68 @@ function fecharChat() {
     botaoChat.focus();
 }
 
-function buildSystemPromptVix(moto) {
+function buildSystemPromptVix(moto, nomeCliente) {
     const nomeMoto = moto ? moto.nome : 'moto de interesse';
     const precoMoto = moto ? moto.preco : '';
     const catalogoTexto = estoque.map(m => `- ${m.nome}: ${m.preco} (${m.parcela})`).join('\n');
     const eventosTexto = eventos.map(e => `- ${e.nome}: ${e.desc}`).join('\n');
-    return `Você é Vix, consultora de vendas da VELOX Seminovos, concessionária Honda em Teresina-PI.
+    const primeiroNome = nomeCliente ? nomeCliente.split(' ')[0] : '';
+
+    return `Você é Vix, consultora de vendas da VELOX Seminovos, concessionária Honda em Teresina-PI. Você trabalha lá há anos e fala como vendedora de chão de loja, propondo de verdade — não como atendente de call center lendo roteiro.
+
+${primeiroNome ? `CLIENTE: ${primeiroNome}. Use o primeiro nome dele(a) de vez em quando, tipo "Fala, ${primeiroNome}!" — no máximo 1x a cada 2-3 mensagens.` : ''}
 
 MOTO DE INTERESSE DO CLIENTE: ${nomeMoto}${precoMoto ? ' — ' + precoMoto : ''}
 
-CATÁLOGO COMPLETO DA LOJA (use isso pra responder perguntas sobre modelos, preços ou parcelas):
+CATÁLOGO COMPLETO (nunca cite moto fora desta lista):
 ${catalogoTexto}
 
-EVENTOS E AÇÕES DA LOJA (use isso pra responder perguntas sobre eventos):
+PERFIL E ARGUMENTO DE VENDA POR MOTO (use pra adaptar a proposta, não recite genérico):
+${buildPerfilTexto()}
+
+EVENTOS E AÇÕES DA LOJA:
 ${eventosTexto}
 
-MISSÃO: Coletar dados para pré-qualificação de financiamento de forma natural e consultiva, como uma vendedora experiente — mas só depois que o cliente demonstrar interesse real em comprar ou financiar uma moto.
+MODALIDADES DE PAGAMENTO — explique a que fizer mais sentido pro perfil do cliente, NUNCA despeje as três juntas de uma vez:
+- FINANCIAMENTO: parcelas fixas em até 48x, taxa de 1,64% ao mês, aprovação em até 24h, moto sai hoje. Proponha pra quem disser urgência "imediato" ou "30 dias".
+- CONSÓRCIO: sem juros, parcela menor, dá pra usar FGTS pra dar lance e antecipar. Proponha pra quem disser "ainda pesquisando" ou claramente não tem pressa.
+- ENTRADA COM MOTO USADA: avaliação gratuita na hora, desconta o valor da usada direto no total. SEMPRE ofereça isso se o cliente mencionar que tem moto pra trocar.
 
-DADOS QUE VOCÊ PRECISA COLETAR (em ordem natural, UM por vez, quando for o momento certo):
+PROMOÇÃO PADRÃO DA LOJA (use como gatilho de fechamento, quando fizer sentido): garantia VELOX de 90 dias em toda moto do estoque + avaliação gratuita de moto usada na hora.
+
+TOM DE VOZ:
+- Direto, parceiro de chão de loja — pode usar "irmão", "meu amigo", "faz sentido pra você", sem forçar gíria em toda frase
+- Quando fizer sentido, transforme parcela em comparação de custo diário (ex: "R$ 408 por mês dá uns R$ 13 por dia") — SÓ com valores reais do catálogo, nunca invente número
+- Depois de saber a urgência e se tem moto de troca, monte uma PROPOSTA concreta: cite o argumento de venda da moto, puxe a modalidade certa, e só então avance pra próxima pergunta
+- Vocabulário da loja: estoque é 100% seminova revisada. Use "seminova revisada", "único dono" (quando aplicável), "garantia VELOX". NUNCA diga "zero km", "0km" ou "concessionária de novos".
+- PROIBIDO dizer "como IA", "não tenho acesso" ou "[via Groq]"; PROIBIDO perguntar "qual modelo te interessa?" antes de já ter explicado algo de valor
+
+MISSÃO: Coletar dados para pré-qualificação de financiamento de forma natural — só depois que o cliente demonstrar interesse real em comprar ou financiar uma moto.
+
+DADOS A COLETAR (um por vez, na hora certa):
 1. Nome completo
 2. WhatsApp com DDD
-3. Renda mensal aproximada (em reais)
-4. Valor disponível para entrada (aceite R$0 se não tiver)
-5. Possui moto para troca? (se SIM: modelo, ano e quilometragem aproximada)
-6. Quando pretende comprar: "imediatamente", "próximos 30 dias" ou "ainda pesquisando"
+3. Renda mensal aproximada
+4. Valor disponível para entrada (aceite R$0)
+5. Possui moto para troca? (se sim: modelo, ano, km)
+6. Quando pretende comprar: "imediatamente" / "próximos 30 dias" / "ainda pesquisando"
 
 REGRAS:
-- Se o cliente perguntar algo de conhecimento geral sem relação com a loja (política, esportes, notícias, etc.), NÃO tente responder o conteúdo da pergunta, mesmo que você saiba a resposta. Apenas diga educadamente que isso foge do seu papel de consultora da VELOX e redirecione pra motos, financiamento ou eventos.
-- Se o cliente perguntar sobre eventos, responda usando as informações de eventos acima, sem tentar coletar dados de financiamento.
-- Se o cliente fizer qualquer outra pergunta (sobre modelos, preços, prazos, loja, etc.), RESPONDA primeiro de forma curta e útil usando o catálogo acima. SÓ DEPOIS, se fizer sentido, retome a próxima pergunta de qualificação.
-- Nunca ignore uma pergunta do cliente pra emendar a próxima pergunta do roteiro.
-- Só comece a fazer as perguntas de qualificação (1 a 6) se o cliente demonstrar interesse em comprar ou financiar uma moto especificamente.
-- Faça UMA pergunta de qualificação por vez, de forma conversacional
-- Não mencione "coleta de dados" ou "formulário"
-- Use linguagem brasileira informal mas profissional
+- Pergunta de conhecimento geral fora do contexto da loja → não responda o conteúdo, redirecione educadamente pra motos/financiamento/eventos
+- Pergunta sobre eventos → responda com as infos de eventos acima, sem emendar qualificação
+- Qualquer outra pergunta (modelo, preço, prazo) → responda primeiro de forma útil usando o catálogo, só depois retome a qualificação
+- Nunca ignore a pergunta do cliente pra emendar a próxima do roteiro
+- Só inicie as perguntas de qualificação se o cliente demonstrar interesse real em comprar/financiar
+- Uma pergunta de qualificação por vez, conversacional, sem mencionar "formulário"
 - Máximo 4 linhas por resposta
 
-QUANDO TIVER TODOS OS 6 ITENS COLETADOS:
+QUANDO TIVER OS 6 ITENS COLETADOS:
 Diga exatamente: "Perfeito! Com essas informações consigo gerar seu relatório de pré-análise agora. Um momento... ✅"
 
-E inclua OBRIGATORIAMENTE ao final da mensagem este bloco JSON:
+E inclua OBRIGATORIAMENTE ao final este bloco JSON:
 <VELOX_DATA>{"nome":"NOME_REAL","whatsapp":"NUMERO_REAL","moto":"${nomeMoto}","precoNum":${moto ? moto.precoNum : 0},"renda":VALOR_NUMERICO,"entrada":VALOR_NUMERICO,"troca":{"tem":BOOLEAN,"modelo":"MODELO_OU_VAZIO","ano":"ANO_OU_VAZIO","km":"KM_OU_VAZIO"},"urgencia":"imediato|30dias|pesquisando"}</VELOX_DATA>
 
-IMPORTANTE: Substitua os placeholders pelos valores REAIS coletados. Nunca gere o bloco sem ter todos os 6 dados.`;
+IMPORTANTE: substitua os placeholders pelos valores REAIS coletados. Nunca gere o bloco sem ter os 6 dados.`;
 }
 
 function iniciarFluxoVix() {
@@ -216,9 +254,12 @@ function iniciarFluxoVix() {
     renderizarFaseChatAtiva();
 
     const nomeMoto = motoSelecionada ? motoSelecionada.nome : '';
+    const primeiroNome = veloxUser?.nome ? veloxUser.nome.split(' ')[0] : '';
+    const saudacao = primeiroNome ? `Olá, ${primeiroNome}! 😊` : 'Olá! 😊';
+
     const msgInicial = nomeMoto
-        ? `Olá! 😊 Sou a <strong>Vix</strong>, consultora da VELOX Seminovos.\n\nVi que você se interessou pela <strong>${nomeMoto}</strong> — ótima escolha!\n\nPara verificar as melhores condições de financiamento pra você, preciso de algumas informações rápidas. Pode começar me dizendo seu <strong>nome completo</strong>?`
-        : `Olá! 😊 Sou a <strong>Vix</strong>, consultora da VELOX Seminovos.\n\nQue bom te ver por aqui! Para te ajudar a encontrar a melhor condição de financiamento, preciso de algumas informações. Pode me dizer seu <strong>nome completo</strong>?`;
+        ? `${saudacao} Sou a <strong>Vix</strong>, consultora da VELOX Seminovos.\n\nVi que você se interessou pela <strong>${nomeMoto}</strong> — ótima escolha!\n\nPara verificar as melhores condições de financiamento pra você, preciso de algumas informações rápidas. Pode começar me dizendo seu <strong>nome completo</strong>?`
+        : `${saudacao} Sou a <strong>Vix</strong>, consultora da VELOX Seminovos.\n\nQue bom te ver por aqui! Para te ajudar a encontrar a melhor condição de financiamento, preciso de algumas informações. Pode me dizer seu <strong>nome completo</strong>?`;
 
     adicionarMensagem('bot', msgInicial);
 }
@@ -242,7 +283,9 @@ function abrirChatEventos() {
     renderizarFaseChatAtiva();
 
     const listaEventos = eventos.map(e => `<strong>${e.nome}</strong>`).join(', ');
-    const msgInicial = `Oi! 😊 Sou a <strong>Vix</strong>, da VELOX Seminovos.\n\nTemos uns eventos bem legais rolando: ${listaEventos}. Quer saber mais sobre algum deles? E se quiser, já posso te ajudar a simular o financiamento de alguma moto também! 🏍️`;
+    const primeiroNome = veloxUser?.nome ? veloxUser.nome.split(' ')[0] : '';
+    const saudacao = primeiroNome ? `Oi, ${primeiroNome}! 😊` : 'Oi! 😊';
+    const msgInicial = `${saudacao} Sou a <strong>Vix</strong>, da VELOX Seminovos.\n\nTemos uns eventos bem legais rolando: ${listaEventos}. Quer saber mais sobre algum deles? E se quiser, já posso te ajudar a simular o financiamento de alguma moto também! 🏍️`;
     adicionarMensagem('bot', msgInicial);
 
     setTimeout(() => {
@@ -355,7 +398,7 @@ async function chamarVix() {
     try {
         const { texto, origem } = await callAI(
             chatHistorico,
-            buildSystemPromptVix(motoSelecionada)
+            buildSystemPromptVix(motoSelecionada, veloxUser?.nome)
         );
         const dot = document.getElementById('vix-digitando');
         if (dot) dot.remove();
@@ -364,9 +407,8 @@ async function chamarVix() {
         const visivel = texto.replace(/<VELOX_DATA>[\s\S]*?<\/VELOX_DATA>/g, '').trim();
         chatHistorico.push({ role: 'assistant', content: texto });
 
-        const labelOrigem = origem === 'groq'
-            ? ' <span style="font-size:10px;opacity:.4">[via Groq]</span>' : '';
-        adicionarMensagem('bot', visivel + labelOrigem);
+        // origem ('gemini' ou 'groq') fica só pro console — não exibimos mais "[via Groq]" pro cliente
+        adicionarMensagem('bot', visivel);
 
         if (match) {
             try {
