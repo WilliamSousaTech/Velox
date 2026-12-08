@@ -137,8 +137,9 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 .hero {
     position: relative;
     width: 100%;
-    height: 100vh;
-    min-height: 680px;
+    min-height: max(100vh, 680px);   /* cresce se o conteúdo não couber (telas baixas) */
+    padding: 110px 0 64px;           /* espaço do cabeçalho fixo: o texto não passa por baixo do logo */
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
     justify-content: center;

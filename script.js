@@ -42,23 +42,8 @@ const eventos = [
 const HORARIOS = ['09:00','10:00','11:00','14:00','15:00','16:00','17:00'];
 
 // ══ 1.1 PERFIL DE VENDA POR MOTO (alimenta a proposta da VIX) ══
-const perfilMotos = {
-    'CG 160 Start 2024':    { perfil: 'primeira moto, começando a trabalhar de moto (app, entrega)', argumento: 'menor parcela do estoque — ideal pra quem precisa começar a rodar logo' },
-    'CG 160 Fan 2023':      { perfil: 'uso diário, foco em manutenção barata', argumento: 'peça mais acessível do mercado e consumo de combustível baixo' },
-    'CG 160 Titan 2023':    { perfil: 'já rodou de CG e quer upgrade de potência', argumento: 'mais força que a Fan mantendo a economia da família CG' },
-    'XRE 190 2023':         { perfil: 'estrada, viagem, ruas sem asfalto', argumento: 'suspensão mais alta e motor maior pra aguentar estrada ruim' },
-    'PCX 160 2022':         { perfil: 'conforto urbano, executivo, sem trocar marcha', argumento: 'automática com painel digital — categoria acima das CG' },
-    'CB 300F Twister 2023': { perfil: 'já tem estrada, quer subir de cilindrada', argumento: 'porta de entrada pra categoria esportiva, maior valor de revenda' }
-};
+// Perfil de venda de cada moto: lib/vix.js (só o servidor usa).
 
-function buildPerfilTexto() {
-    return estoque.map(m => {
-        const p = perfilMotos[m.nome];
-        return p
-            ? `- ${m.nome} (${m.preco}, ${m.parcela}): perfil ideal = ${p.perfil}. Argumento de venda = ${p.argumento}.`
-            : `- ${m.nome} (${m.preco}, ${m.parcela})`;
-    }).join('\n');
-}
 
 // ══ 2. HEADER SCROLL ════════════════════════════════
 const header = document.getElementById('header');
@@ -181,69 +166,8 @@ function fecharChat() {
     botaoChat.focus();
 }
 
-function buildSystemPromptVix(moto, nomeCliente) {
-    const nomeMoto = moto ? moto.nome : 'moto de interesse';
-    const precoMoto = moto ? moto.preco : '';
-    const catalogoTexto = estoque.map(m => `- ${m.nome}: ${m.preco} (${m.parcela})`).join('\n');
-    const eventosTexto = eventos.map(e => `- ${e.nome}: ${e.desc}`).join('\n');
-    const primeiroNome = nomeCliente ? nomeCliente.split(' ')[0] : '';
+// O prompt da Vix é montado no servidor (lib/vix.js): o navegador manda só as mensagens e a moto.
 
-    return `Você é Vix, consultora de vendas da VELOX Seminovos, concessionária Honda em Teresina-PI. Você trabalha lá há anos e fala como vendedora de chão de loja, propondo de verdade — não como atendente de call center lendo roteiro.
-
-${primeiroNome ? `CLIENTE: ${primeiroNome}. Use o primeiro nome dele(a) de vez em quando, tipo "Fala, ${primeiroNome}!" — no máximo 1x a cada 2-3 mensagens.` : ''}
-
-MOTO DE INTERESSE DO CLIENTE: ${nomeMoto}${precoMoto ? ' — ' + precoMoto : ''}
-
-CATÁLOGO COMPLETO (nunca cite moto fora desta lista):
-${catalogoTexto}
-
-PERFIL E ARGUMENTO DE VENDA POR MOTO (use pra adaptar a proposta, não recite genérico):
-${buildPerfilTexto()}
-
-EVENTOS E AÇÕES DA LOJA:
-${eventosTexto}
-
-MODALIDADES DE PAGAMENTO — explique a que fizer mais sentido pro perfil do cliente, NUNCA despeje as três juntas de uma vez:
-- FINANCIAMENTO: parcelas fixas em até 48x, taxa de 1,64% ao mês, aprovação em até 24h, moto sai hoje. Proponha pra quem disser urgência "imediato" ou "30 dias".
-- CONSÓRCIO: sem juros, parcela menor, dá pra usar FGTS pra dar lance e antecipar. Proponha pra quem disser "ainda pesquisando" ou claramente não tem pressa.
-- ENTRADA COM MOTO USADA: avaliação gratuita na hora, desconta o valor da usada direto no total. SEMPRE ofereça isso se o cliente mencionar que tem moto pra trocar.
-
-PROMOÇÃO PADRÃO DA LOJA (use como gatilho de fechamento, quando fizer sentido): garantia VELOX de 90 dias em toda moto do estoque + avaliação gratuita de moto usada na hora.
-
-TOM DE VOZ:
-- Direto, parceiro de chão de loja — pode usar "irmão", "meu amigo", "faz sentido pra você", sem forçar gíria em toda frase
-- Quando fizer sentido, transforme parcela em comparação de custo diário (ex: "R$ 408 por mês dá uns R$ 13 por dia") — SÓ com valores reais do catálogo, nunca invente número
-- Depois de saber a urgência e se tem moto de troca, monte uma PROPOSTA concreta: cite o argumento de venda da moto, puxe a modalidade certa, e só então avance pra próxima pergunta
-- Vocabulário da loja: estoque é 100% seminova revisada. Use "seminova revisada", "único dono" (quando aplicável), "garantia VELOX". NUNCA diga "zero km", "0km" ou "concessionária de novos".
-- PROIBIDO dizer "como IA", "não tenho acesso" ou "[via Groq]"; PROIBIDO perguntar "qual modelo te interessa?" antes de já ter explicado algo de valor
-
-MISSÃO: Coletar dados para pré-qualificação de financiamento de forma natural — só depois que o cliente demonstrar interesse real em comprar ou financiar uma moto.
-
-DADOS A COLETAR (um por vez, na hora certa):
-1. Nome completo
-2. WhatsApp com DDD
-3. Renda mensal aproximada
-4. Valor disponível para entrada (aceite R$0)
-5. Possui moto para troca? (se sim: modelo, ano, km)
-6. Quando pretende comprar: "imediatamente" / "próximos 30 dias" / "ainda pesquisando"
-
-REGRAS:
-- Pergunta de conhecimento geral fora do contexto da loja → não responda o conteúdo, redirecione educadamente pra motos/financiamento/eventos
-- Pergunta sobre eventos → responda com as infos de eventos acima, sem emendar qualificação
-- Qualquer outra pergunta (modelo, preço, prazo) → responda primeiro de forma útil usando o catálogo, só depois retome a qualificação
-- Nunca ignore a pergunta do cliente pra emendar a próxima do roteiro
-- Só inicie as perguntas de qualificação se o cliente demonstrar interesse real em comprar/financiar
-- Uma pergunta de qualificação por vez, conversacional, sem mencionar "formulário"
-- Máximo 4 linhas por resposta
-
-QUANDO TIVER OS 6 ITENS COLETADOS:
-Diga exatamente: "Perfeito! Com essas informações consigo gerar seu relatório de pré-análise agora. Um momento... ✅"
-
-E inclua OBRIGATORIAMENTE ao final este bloco JSON:
-<VELOX_DATA>{"nome":"NOME_REAL","whatsapp":"NUMERO_REAL","moto":"${nomeMoto}","precoNum":${moto ? moto.precoNum : 0},"renda":VALOR_NUMERICO,"entrada":VALOR_NUMERICO,"troca":{"tem":BOOLEAN,"modelo":"MODELO_OU_VAZIO","ano":"ANO_OU_VAZIO","km":"KM_OU_VAZIO"},"urgencia":"imediato|30dias|pesquisando"}</VELOX_DATA>
-
-IMPORTANTE: substitua os placeholders pelos valores REAIS coletados. Nunca gere o bloco sem ter os 6 dados.`;
-}
 
 function iniciarFluxoVix() {
     chatPhase = 'chat';
@@ -372,12 +296,12 @@ async function enviarMensagem() {
 // ══ 6-A. ABSTRAÇÃO DE IA COM FALLBACK ═══════════════
 // Ordem: 1º Gemini (grátis) → 2º Groq (grátis)
 
-async function callAI(messages, systemPrompt) {
+async function callAI(messages, contexto) {
     try {
         const res = await fetch('/api/chat', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ messages, systemPrompt })
+            body: JSON.stringify({ messages, contexto })
         });
         if (!res.ok) throw new Error(`Gemini HTTP ${res.status}`);
         const d = await res.json();
@@ -391,7 +315,7 @@ async function callAI(messages, systemPrompt) {
         const res = await fetch('/api/chat-groq', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ messages, systemPrompt })
+            body: JSON.stringify({ messages, contexto })
         });
         if (!res.ok) throw new Error(`Groq HTTP ${res.status}`);
         const d = await res.json();
@@ -407,7 +331,7 @@ async function chamarVix() {
     try {
         const { texto, origem } = await callAI(
             chatHistorico,
-            buildSystemPromptVix(motoSelecionada, veloxUser?.nome)
+            { moto: motoSelecionada?.nome || '', cliente: veloxUser?.nome || '' }
         );
         const dot = document.getElementById('vix-digitando');
         if (dot) dot.remove();
@@ -730,26 +654,37 @@ function adminStat(label, val, cor) {
     </div>`;
 }
 
+// Os leads vêm de um formulário público: todo texto é escapado antes de virar HTML no painel do vendedor
+// (senão um nome como <img onerror=...> rodaria código com a sessão do vendedor).
+function esc(v) {
+    return String(v ?? '').replace(/[&<>"'`]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;', '`':'&#96;' }[c]));
+}
+function corSegura(c) {
+    return /^#[0-9a-fA-F]{3,8}$/.test(String(c || '')) ? c : '#CC0000';
+}
+
 function adminCard(l) {
-    return `<div class="admin-card" style="border-left-color:${l.corClass||'#CC0000'}">
+    const cor = corSegura(l.corClass);
+    const id  = String(l.firestoreId || '').replace(/[^A-Za-z0-9_-]/g, '');
+    return `<div class="admin-card" style="border-left-color:${cor}">
         <div class="admin-card-col">
-            <div style="font-weight:600;font-size:15px;color:#F5F5F5">${l.nome}</div>
-            <div style="color:#888;font-size:13px;margin-top:3px">${l.whatsapp}</div>
-            <div style="color:#555;font-size:11px;margin-top:2px">📅 ${l.data} ${l.hora}</div>
+            <div style="font-weight:600;font-size:15px;color:#F5F5F5">${esc(l.nome)}</div>
+            <div style="color:#888;font-size:13px;margin-top:3px">${esc(l.whatsapp)}</div>
+            <div style="color:#555;font-size:11px;margin-top:2px">📅 ${esc(l.data)} ${esc(l.hora)}</div>
         </div>
         <div class="admin-card-col">
-            <div style="font-weight:600;font-size:14px;color:#F5F5F5">${l.moto}</div>
+            <div style="font-weight:600;font-size:14px;color:#F5F5F5">${esc(l.moto)}</div>
             <div style="color:#888;font-size:12px;margin-top:3px">Renda: ${fmtBRL(l.renda)} · Entrada: ${fmtBRL(l.entrada)}</div>
-            ${l.troca !== 'Não' ? `<div style="font-size:12px;color:#888">Troca: ${l.troca}</div>` : ''}
+            ${l.troca !== 'Não' ? `<div style="font-size:12px;color:#888">Troca: ${esc(l.troca)}</div>` : ''}
         </div>
         <div class="admin-card-col">
-            <div class="lead-badge" style="background:${l.corClass||'#CC0000'}22;border-color:${l.corClass||'#CC0000'}55;color:${l.corClass||'#CC0000'};display:inline-flex;margin-bottom:6px">
-                ${l.classificacao} — ${l.score}pts
+            <div class="lead-badge" style="background:${cor}22;border-color:${cor}55;color:${cor};display:inline-flex;margin-bottom:6px">
+                ${esc(l.classificacao)} — ${esc(l.score)}pts
             </div>
-            ${l.horarioAgendado ? `<div style="font-size:12px;color:#888">🕐 ${l.horarioAgendado}</div>` : ''}
+            ${l.horarioAgendado ? `<div style="font-size:12px;color:#888">🕐 ${esc(l.horarioAgendado)}</div>` : ''}
         </div>
         <div class="admin-card-col admin-card-status">
-            <select onchange="atualizarStatus('${l.firestoreId}', this.value)" class="admin-select">
+            <select onchange="atualizarStatus('${id}', this.value)" class="admin-select">
                 <option value="Novo"       ${l.status==='Novo'?'selected':''}>Novo</option>
                 <option value="Contatado"  ${l.status==='Contatado'?'selected':''}>Contatado</option>
                 <option value="Negociando" ${l.status==='Negociando'?'selected':''}>Negociando</option>
@@ -868,8 +803,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if (veloxUser) {
         const badge = document.createElement('div');
         badge.id = 'velox-user-badge';
-        badge.style.cssText = 'position:fixed;top:14px;right:78px;z-index:310;font-size:11px;color:rgba(245,245,245,.65);background:rgba(10,10,10,.55);backdrop-filter:blur(6px);padding:6px 12px;border-radius:20px;border:1px solid rgba(255,255,255,.08);display:flex;align-items:center;gap:8px;white-space:nowrap';
-        badge.innerHTML = `Olá, <strong style="color:#F5F5F5">${veloxUser.nome}</strong> · <a href="#" onclick="logoutVelox();return false;" style="color:#CC0000">Sair</a>`;
+        badge.style.cssText = 'position:fixed;bottom:18px;left:18px;z-index:310;font-size:11px;color:rgba(245,245,245,.65);background:rgba(10,10,10,.55);backdrop-filter:blur(6px);padding:6px 12px;border-radius:20px;border:1px solid rgba(255,255,255,.08);display:flex;align-items:center;gap:8px;white-space:nowrap';
+        badge.innerHTML = `Olá, <strong style="color:#F5F5F5">${esc(veloxUser.nome)}</strong> · <a href="#" onclick="logoutVelox();return false;" style="color:#CC0000">Sair</a>`;
+        if (window.matchMedia('(max-width: 900px)').matches) badge.style.bottom = '86px';   // acima da barra de baixo do celular
         document.body.appendChild(badge);
     }
     // Cliente nunca vê os links nem o painel de Admin

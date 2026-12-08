@@ -1,9 +1,36 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+
+    // Só quem tem um documento em /vendedores/{uid} (criado à mão no console) lê e edita leads.
+    // Antes bastava estar logado: qualquer pessoa podia criar uma conta pela API pública do
+    // Firebase Auth e ler nome, WhatsApp e renda de todos os clientes.
+    function ehVendedor() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/vendedores/$(request.auth.uid));
+    }
+
+    function textoCurto(v, max) {
+      return v is string && v.size() <= max;
+    }
+
     match /leads/{doc} {
-      allow create: if true;                 // formulário público de agendamento
-      allow read, update: if request.auth != null;  // só vendedor autenticado
+      // formulário público: só os campos esperados, com tamanho limitado, e sempre como "Novo"
+      allow create: if request.resource.data.keys().hasOnly([
+                         'id', 'data', 'hora', 'nome', 'whatsapp', 'moto', 'renda', 'entrada', 'troca',
+                         'score', 'classificacao', 'corClass', 'urgencia', 'status', 'horarioAgendado', 'criadoEm'])
+                    && textoCurto(request.resource.data.nome, 120)
+                    && textoCurto(request.resource.data.whatsapp, 30)
+                    && textoCurto(request.resource.data.moto, 80)
+                    && request.resource.data.status == 'Novo';
+      allow read: if ehVendedor();
+      allow update: if ehVendedor()
+                    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']);
+    }
+
+    match /vendedores/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if false;     // só pelo console
     }
   }
 }

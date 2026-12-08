@@ -1,2 +1,6 @@
-.vercel
+.env
 .env*
+.env.*
+.vercel
+.vercel/
+node_modules/
